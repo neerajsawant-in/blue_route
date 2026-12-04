@@ -11,7 +11,7 @@ import { usePageMotion } from '../hooks/usePageMotion';
 import { plane, road, ship, truckScene } from '../animations/scenes';
 import truckImg from '../assets/img/truck.jpg';
 import shipImg from '../assets/img/ship.webp';
-import planeTop from '../assets/img/plane.webp';
+import planeTop from '../assets/img/plane-top.svg';
 import truckTopImg from '../assets/img/truck-top.webp';
 
 export default function Home() {

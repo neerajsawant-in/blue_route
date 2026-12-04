@@ -1,93 +1,126 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
-  <!-- Top-down airliner, nose pointing right. Blueroute livery. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200">
+  <!-- Original top-view twin-engine airliner, nose pointing right. Cream body, indigo tail and wingtips. -->
   <defs>
-    <linearGradient id="fus" x1="0" y1="452" x2="0" y2="548" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#aeb8c8"/>
-      <stop offset=".22" stop-color="#e9edf3"/>
-      <stop offset=".5" stop-color="#ffffff"/>
-      <stop offset=".78" stop-color="#e3e8ef"/>
-      <stop offset="1" stop-color="#9aa6b9"/>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b9b19f"/>
+      <stop offset=".18" stop-color="#ece7da"/>
+      <stop offset=".38" stop-color="#fffef9"/>
+      <stop offset=".62" stop-color="#ede7d8"/>
+      <stop offset=".85" stop-color="#cbc3b1"/>
+      <stop offset="1" stop-color="#9d9582"/>
     </linearGradient>
-    <linearGradient id="wingU" x1="560" y1="470" x2="330" y2="70" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#e8ecf2"/>
-      <stop offset=".6" stop-color="#d5dbe5"/>
-      <stop offset="1" stop-color="#bcc5d3"/>
+    <linearGradient id="livery" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset=".05" stop-color="#2c2f86" stop-opacity=".95"/>
+      <stop offset=".24" stop-color="#3a3f9e" stop-opacity=".85"/>
+      <stop offset=".42" stop-color="#3a3f9e" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="wingL" x1="560" y1="530" x2="330" y2="930" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#dde2ea"/>
-      <stop offset=".6" stop-color="#c9d0dc"/>
-      <stop offset="1" stop-color="#aeb8c8"/>
+    <linearGradient id="liveryNose" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3a3f9e" stop-opacity="0"/>
+      <stop offset="1" stop-color="#2c2f86" stop-opacity=".55"/>
     </linearGradient>
-    <linearGradient id="eng" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#8d98ab"/>
-      <stop offset=".45" stop-color="#eef1f6"/>
-      <stop offset="1" stop-color="#7c879b"/>
+    <linearGradient id="wingT" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f6f2e8"/>
+      <stop offset=".55" stop-color="#ece6d8"/>
+      <stop offset="1" stop-color="#ddd6c6"/>
     </linearGradient>
-    <linearGradient id="livery" x1="80" y1="0" x2="380" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0b2bb8"/>
-      <stop offset=".6" stop-color="#1f63d6"/>
-      <stop offset="1" stop-color="#1f63d6" stop-opacity="0"/>
+    <linearGradient id="wingB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ebe5d7"/>
+      <stop offset=".55" stop-color="#e0d9ca"/>
+      <stop offset="1" stop-color="#d0c8b6"/>
     </linearGradient>
-    <linearGradient id="fin" x1="70" y1="0" x2="230" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#0b2bb8"/>
-      <stop offset="1" stop-color="#2f7bff"/>
+    <linearGradient id="indigo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4a50b8"/>
+      <stop offset="1" stop-color="#23266e"/>
     </linearGradient>
+    <linearGradient id="nacelle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bdb5a3"/>
+      <stop offset=".35" stop-color="#fbf8f0"/>
+      <stop offset=".65" stop-color="#e9e3d4"/>
+      <stop offset="1" stop-color="#a69e8b"/>
+    </linearGradient>
+    <linearGradient id="inlet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1c1f5c"/>
+      <stop offset=".5" stop-color="#4c52b4"/>
+      <stop offset="1" stop-color="#1c1f5c"/>
+    </linearGradient>
+    <clipPath id="fuseClip"><path id="fuse" d="M64 600 C150 595 262 571 362 557 L1040 556 C1108 556 1158 574 1170 600 C1158 626 1108 644 1040 644 L362 643 C262 629 150 605 64 600 Z"/></clipPath>
+
+    <!-- one wing (upper side of the image); the lower one is a mirror -->
+    <g id="wing">
+      <path d="M806 560 L522 72 L470 78 L601 340 L622 560 Z" fill="inherit" stroke="#8d87a3" stroke-width="1.4" stroke-linejoin="round"/>
+      <!-- slat line, flap and spoiler panels -->
+      <g fill="none" stroke="#8d87a3" stroke-width="1.1" opacity=".75">
+        <path d="M786 560 L512 91"/>
+        <path d="M650 560 L632 350 L506 108"/>
+        <path d="M632 350 L601 340"/>
+        <path d="M641 470 L612 466 M637 410 L606 404"/>
+        <path d="M583 262 L560 270 M556 210 L534 220 M530 160 L508 170"/>
+      </g>
+      <!-- flap-track fairings -->
+      <g fill="#e4ddcd" stroke="#8d87a3" stroke-width="1">
+        <rect x="586" y="512" width="38" height="8" rx="4"/>
+        <rect x="580" y="448" width="36" height="8" rx="4"/>
+        <rect x="571" y="388" width="34" height="8" rx="4"/>
+        <rect x="550" y="292" width="32" height="8" rx="4"/>
+        <rect x="514" y="214" width="30" height="7" rx="3.5"/>
+      </g>
+      <!-- winglet -->
+      <path d="M522 72 C516 52 500 34 476 22 C474 40 472 60 470 78 Z" fill="url(#indigo)" stroke="#23266e" stroke-width="1"/>
+      <!-- engine -->
+      <g>
+        <path d="M718 412 L822 409 C846 409 856 418 856 440 C856 462 846 471 822 471 L718 468 C701 462 701 418 718 412 Z" fill="url(#nacelle)" stroke="#8d87a3" stroke-width="1.2"/>
+        <path d="M838 410 C850 412 858 420 858 440 C858 460 850 468 838 470 C844 460 846 450 846 440 C846 430 844 420 838 410 Z" fill="url(#inlet)"/>
+        <path d="M718 412 C704 418 704 462 718 468 L700 456 C692 448 692 432 700 424 Z" fill="#8f8879"/>
+        <path d="M760 412 L760 468" stroke="#8d87a3" stroke-width="1" opacity=".6"/>
+      </g>
+    </g>
+
+    <g id="stab">
+      <path d="M306 568 L170 332 L128 338 L196 580 Z" stroke="#8d87a3" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M282 570 L160 352" fill="none" stroke="#8d87a3" stroke-width="1" opacity=".7"/>
+      <path d="M232 574 L176 420" fill="none" stroke="#8d87a3" stroke-width="1" opacity=".6"/>
+    </g>
   </defs>
 
   <!-- horizontal stabilisers -->
-  <path d="M232 470 L150 300 Q140 284 120 286 L100 288 Q92 290 96 302 L150 474 Z" fill="url(#wingU)" stroke="#9aa6b9" stroke-width="1.5"/>
-  <path d="M232 530 L150 700 Q140 716 120 714 L100 712 Q92 710 96 698 L150 526 Z" fill="url(#wingL)" stroke="#9aa6b9" stroke-width="1.5"/>
-  <path d="M150 300 L100 288" stroke="#1f63d6" stroke-width="5" stroke-linecap="round"/>
-  <path d="M150 700 L100 712" stroke="#1f63d6" stroke-width="5" stroke-linecap="round"/>
+  <use href="#stab" fill="url(#wingT)"/>
+  <use href="#stab" fill="url(#wingB)" transform="matrix(1 0 0 -1 0 1200)"/>
 
-  <!-- main wings -->
-  <path d="M630 462 L400 92 Q392 78 376 76 L330 70 Q318 69 320 82 L438 464 Z" fill="url(#wingU)" stroke="#97a3b6" stroke-width="1.6"/>
-  <path d="M630 538 L400 908 Q392 922 376 924 L330 930 Q318 931 320 918 L438 536 Z" fill="url(#wingL)" stroke="#97a3b6" stroke-width="1.6"/>
-  <!-- flaps / panel lines -->
-  <path d="M440 455 L345 135 M470 455 L392 190 M520 455 L452 248" stroke="#a7b1c2" stroke-width="1.2"/>
-  <path d="M440 545 L345 865 M470 545 L392 810 M520 545 L452 752" stroke="#9ba6b8" stroke-width="1.2"/>
-  <path d="M440 455 L366 210 L388 206 L462 455" fill="#c6cdd8" opacity=".7"/>
-  <path d="M440 545 L366 790 L388 794 L462 545" fill="#b5bdca" opacity=".7"/>
-  <!-- winglets -->
-  <path d="M330 70 L318 46 Q316 40 324 42 L378 78" fill="#1f63d6"/>
-  <path d="M330 930 L318 954 Q316 960 324 958 L378 922" fill="#0b2bb8"/>
-  <!-- leading-edge highlight -->
-  <path d="M630 462 L400 92" stroke="#ffffff" stroke-width="3" opacity=".8"/>
-  <path d="M630 538 L400 908" stroke="#ffffff" stroke-width="2" opacity=".45"/>
-
-  <!-- engines (forward of wing) -->
-  <g>
-    <rect x="462" y="262" width="118" height="46" rx="20" fill="url(#eng)" stroke="#7a859a" stroke-width="1.5"/>
-    <rect x="566" y="266" width="18" height="38" rx="8" fill="#2b3346"/>
-    <rect x="452" y="272" width="16" height="26" rx="6" fill="#5d687d"/>
-    <path d="M478 270 H560" stroke="#1f63d6" stroke-width="4" stroke-linecap="round"/>
-  </g>
-  <g>
-    <rect x="462" y="692" width="118" height="46" rx="20" fill="url(#eng)" stroke="#7a859a" stroke-width="1.5"/>
-    <rect x="566" y="696" width="18" height="38" rx="8" fill="#2b3346"/>
-    <rect x="452" y="702" width="16" height="26" rx="6" fill="#5d687d"/>
-    <path d="M478 730 H560" stroke="#1f63d6" stroke-width="4" stroke-linecap="round"/>
-  </g>
+  <!-- wings -->
+  <use href="#wing" fill="url(#wingT)"/>
+  <use href="#wing" fill="url(#wingB)" transform="matrix(1 0 0 -1 0 1200)"/>
 
   <!-- fuselage -->
-  <path d="M948 500 C948 468 920 454 872 454 L210 454 C160 454 118 476 78 493 L72 500 L78 507 C118 524 160 546 210 546 L872 546 C920 546 948 532 948 500 Z" fill="url(#fus)" stroke="#8e9ab0" stroke-width="1.6"/>
-  <!-- tail livery -->
-  <path d="M78 493 C118 476 160 454 210 454 L380 454 L380 546 L210 546 C160 546 118 524 78 507 L72 500 Z" fill="url(#livery)" opacity=".95"/>
+  <use href="#fuse" fill="url(#body)" stroke="#8d87a3" stroke-width="1.4"/>
+  <g clip-path="url(#fuseClip)">
+    <rect x="0" y="540" width="1200" height="120" fill="url(#livery)"/>
+    <rect x="1090" y="540" width="90" height="120" fill="url(#liveryNose)"/>
+    <!-- wing-to-body fairing -->
+    <ellipse cx="712" cy="600" rx="150" ry="52" fill="none" stroke="#8d87a3" stroke-width="1" opacity=".55"/>
+    <!-- panel joints -->
+    <g stroke="#8d87a3" stroke-width="1" opacity=".45">
+      <path d="M520 556 V644 M880 556 V644 M1010 556 V644 M380 556 V644"/>
+    </g>
+    <!-- window rows -->
+    <g stroke="#5b5884" stroke-width="2.4" stroke-dasharray="5 7" opacity=".7">
+      <path d="M392 566 H1000"/>
+      <path d="M392 634 H1000"/>
+    </g>
+    <!-- doors and hatches -->
+    <g fill="none" stroke="#6c6890" stroke-width="1.4">
+      <rect x="1004" y="560" width="16" height="10" rx="3"/>
+      <rect x="1004" y="630" width="16" height="10" rx="3"/>
+      <rect x="396" y="560" width="16" height="10" rx="3"/>
+      <rect x="396" y="630" width="16" height="10" rx="3"/>
+      <rect x="760" y="588" width="12" height="24" rx="3" opacity=".6"/>
+    </g>
+  </g>
+
   <!-- vertical fin seen from above -->
-  <path d="M74 500 C110 492 170 492 238 496 L238 504 C170 508 110 508 74 500 Z" fill="url(#fin)"/>
-  <!-- wing box / belly fairing -->
-  <path d="M640 470 Q600 462 430 470 L430 530 Q600 538 640 530 Z" fill="#dfe4ec" opacity=".55"/>
-  <!-- spine highlight -->
-  <path d="M230 500 H900" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".55"/>
-  <!-- panel seams -->
-  <path d="M300 456 V544 M640 456 V544 M800 456 V544" stroke="#c3cad6" stroke-width="1.2"/>
-  <!-- cockpit -->
-  <path d="M902 474 Q930 478 936 500 Q930 522 902 526 Q912 500 902 474 Z" fill="#14213d"/>
-  <path d="M906 480 Q924 484 928 496" stroke="#4d7fe0" stroke-width="2.5" stroke-linecap="round"/>
-  <!-- wordmark on crown -->
-  <text x="700" y="512" text-anchor="middle" font-family="Saira, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="3" fill="#14317f">BLUEROUTE</text>
-  <path d="M560 487 H585 M560 513 H585" stroke="#1f63d6" stroke-width="3" stroke-linecap="round"/>
-  <!-- nav lights -->
-  <circle cx="322" cy="58" r="5" fill="#ff3b3b"/>
-  <circle cx="322" cy="942" r="5" fill="#2bd46a"/>
+  <path d="M78 600 C120 594 200 588 312 593 C330 596 330 604 312 607 C200 612 120 606 78 600 Z" fill="url(#indigo)" stroke="#23266e" stroke-width="1"/>
+  <path d="M120 600 H300" stroke="#8f94e0" stroke-width="1.4" opacity=".6"/>
+
+  <!-- cockpit windows -->
+  <path d="M1124 582 L1142 589 L1150 600 L1142 611 L1124 618 L1133 600 Z" fill="#1e2152"/>
+  <path d="M1128 588 L1140 592 L1144 600" fill="none" stroke="#7e85d8" stroke-width="1.2" opacity=".8"/>
 </svg>
