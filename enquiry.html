@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Import / Export Enquiry — Blueroute Logistics</title>
+<meta name="description" content="Request an import or export logistics quote from Blueroute Logistics.">
+<include src="partials/head.html"></include>
+</head>
+<body data-page="enquiry">
+<include src="partials/header.html"></include>
+<main>
+<section class="phero on-dark">
+  <div class="phero__bg"><div class="phero__dots"></div></div>
+  <svg class="phero__route" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity="0"/><stop offset=".3" stop-color="#2f7bff"/><stop offset="1" stop-color="#7ccff2"/></linearGradient></defs>
+    <path class="path-bg"/><path class="path-fg"/>
+    <g class="n"><circle class="node-ring" r="6"/><circle class="node" r="3.5"/></g>
+    <g class="n"><circle class="node-ring" r="6"/><circle class="node" r="3.5"/></g>
+    <g class="n"><circle class="node-ring" r="6"/><circle class="node" r="3.5"/></g>
+  </svg>
+  <img class="phero__plane" src="assets/img/plane-top.svg" alt="" aria-hidden="true">
+  
+  <div class="container">
+    <div class="crumbs" data-fade><a href="index.html">Home</a><span>/</span><span>Import / Export Enquiry</span></div>
+    <div class="phero__row">
+      <h1 class="h-xl" data-split>Your next shipment <span class="accent">starts here</span></h1>
+      <div class="phero__aside" data-fade=".15"><p>From first-time importers to established global businesses, Blueroute makes international trade simpler with reliable import and export logistics.</p><a class="btn btn--solid" href="#enquiry-form" >Start enquiry<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<section class="section on-light" id="enquiry-form">
+  <div class="container form-wrap">
+    <div class="sticky">
+      <div class="label">Tell us about your shipment</div>
+      <h2 class="h-lg" style="margin:22px 0 28px" data-split>Request a <span class="muted-word">quote</span></h2>
+      <div class="seg" data-target="#enq-type"><span class="seg__pill"></span><button type="button" class="is-active" data-value="Import">Import</button><button type="button" data-value="Export">Export</button></div>
+      <p data-mode-text data-import="Bringing goods into India? We coordinate pickup at origin, international freight, customs clearance and delivery to your door." data-export="Shipping from India to the world? We handle export documentation, customs, port handling and international freight to your buyer.">Bringing goods into India? We coordinate pickup at origin, international freight, customs clearance and delivery to your door.</p>
+      <div class="enq-art"><img src="assets/img/plane-top.svg" alt="" aria-hidden="true"></div>
+    </div>
+    <div>
+<form class="form" data-form data-subject="Import / Export enquiry — website" data-mailto="info@blueroutelogistics.co.in" data-endpoint="">
+  <input type="hidden" name="type" id="enq-type" value="Import">
+  <div class="field full"><label>Services required</label><div class="checks"><label class="check"><input type="checkbox" name="services" value="Air Freight"><span>Air Freight</span></label><label class="check"><input type="checkbox" name="services" value="Sea Freight"><span>Sea Freight</span></label><label class="check"><input type="checkbox" name="services" value="3PL"><span>3PL</span></label><label class="check"><input type="checkbox" name="services" value="Domestic & Interstate Transport"><span>Domestic & Interstate Transport</span></label><label class="check"><input type="checkbox" name="services" value="Warehousing & Storage"><span>Warehousing & Storage</span></label><label class="check"><input type="checkbox" name="services" value="Supply Chain Solutions"><span>Supply Chain Solutions</span></label><label class="check"><input type="checkbox" name="services" value="E-Commerce Logistics"><span>E-Commerce Logistics</span></label><label class="check"><input type="checkbox" name="services" value="Customs Clearance Management"><span>Customs Clearance Management</span></label><label class="check"><input type="checkbox" name="services" value="Brokerage"><span>Brokerage</span></label><label class="check"><input type="checkbox" name="services" value="Others"><span>Others</span></label></div></div>
+  <div class="field"><label for="f-name">Name <span class="req">*</span></label><input id="f-name" type="text" name="name" required ></div><div class="field"><label for="f-company">Company</label><input id="f-company" type="text" name="company" ></div>
+  <div class="field"><label for="f-phone">Phone <span class="req">*</span></label><input id="f-phone" type="tel" name="phone" required ></div><div class="field"><label for="f-email">Email address <span class="req">*</span></label><input id="f-email" type="email" name="email" required ></div>
+  <div class="field"><label for="f-origin">Origin (city / port) <span class="req">*</span></label><input id="f-origin" type="text" name="origin" required placeholder="e.g. Shanghai, CN"></div><div class="field"><label for="f-destination">Destination (city / port) <span class="req">*</span></label><input id="f-destination" type="text" name="destination" required placeholder="e.g. Nhava Sheva, IN"></div>
+  <div class="field"><label for="f-mode">Preferred mode</label><select id="f-mode" name="mode"><option value="">Select…</option><option>Air</option><option>Sea — FCL</option><option>Sea — LCL</option><option>Road</option><option>Rail</option><option>Multimodal</option><option>Not sure</option></select></div><div class="field"><label for="f-cargo">Commodity / cargo type</label><input id="f-cargo" type="text" name="cargo" placeholder="e.g. machinery parts"></div>
+  <div class="field"><label for="f-weight">Weight (kg)</label><input id="f-weight" type="number" name="weight" min="0"></div><div class="field"><label for="f-dimensions">Dimensions / volume</label><input id="f-dimensions" type="text" name="dimensions" placeholder="L × W × H or CBM"></div>
+  <div class="field"><label for="f-ready_date">Cargo ready date</label><input id="f-ready_date" type="date" name="ready_date" ></div><div class="field"><label for="f-incoterms">Incoterms</label><select id="f-incoterms" name="incoterms"><option value="">Select…</option><option>EXW</option><option>FOB</option><option>CIF</option><option>CFR</option><option>DAP</option><option>DDP</option><option>Not sure</option></select></div>
+  <div class="field full"><label for="f-message">Message <span class="req">*</span></label><textarea id="f-message" name="message" required ></textarea></div>
+  <div class="full form__foot"><span class="form__note">Quotes usually within one business day.</span><button class="btn btn--solid" type="submit">Request a quote<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+</form>
+<div class="form-success"><div class="label">Message ready</div><h3 class="h-md">Thank you — we’ll be in touch.</h3><p style="color:rgba(255,255,255,.7)">Our team typically responds within one business day. For urgent shipments call +91 98922 72769.</p></div></div>
+  </div>
+</section>
+
+<section class="section section--white on-light">
+  <div class="container faq-wrap">
+    <div class="sticky">
+      <div class="label">F.A.Q</div>
+      <h2 class="h-lg" style="margin-top:22px" data-split>Questions, <span class="muted-word">answered.</span></h2>
+      <p>Still have questions? Our team is here to help you.</p>
+      <a class="btn btn--solid" href="contact.html" >Contact us now<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="faq"><div class="faq__item"><button class="faq__q" aria-expanded="false">What services does Blueroute Logistics provide?<span class="faq__plus"></span></button><div class="faq__a"><p>Blueroute Logistics delivers reliable end-to-end logistics solutions designed to keep businesses moving. Our services cover freight forwarding, transportation, customs support, warehousing, distribution and supply chain coordination.</p></div></div><div class="faq__item"><button class="faq__q" aria-expanded="false">Which industries does Blueroute Logistics serve?<span class="faq__plus"></span></button><div class="faq__a"><p>We work with businesses across a wide range of industries, supporting supply chains with flexible logistics solutions tailored to different cargo requirements, timelines and operational needs.</p></div></div><div class="faq__item"><button class="faq__q" aria-expanded="false">What freight and transportation options are available?<span class="faq__plus"></span></button><div class="faq__a"><p>Depending on your shipment requirements, we can support movements through air, sea, road and multimodal transport, helping you choose an efficient route for your cargo.</p></div></div><div class="faq__item"><button class="faq__q" aria-expanded="false">Can Blueroute Logistics assist with customs procedures?<span class="faq__plus"></span></button><div class="faq__a"><p>Yes. Our team supports your import and export shipments with customs-related coordination and documentation, helping make the clearance process smoother and more efficient.</p></div></div><div class="faq__item"><button class="faq__q" aria-expanded="false">How is the cost of a shipment determined?<span class="faq__plus"></span></button><div class="faq__a"><p>Shipment costs vary with cargo dimensions, weight, route, origin and destination, transport mode, service requirements and prevailing market conditions.</p></div></div><div class="faq__item"><button class="faq__q" aria-expanded="false">Do you provide warehousing and distribution support?<span class="faq__plus"></span></button><div class="faq__a"><p>Yes. Our logistics support can include storage, inventory handling, order fulfilment and distribution, helping businesses manage their products efficiently across the supply chain.</p></div></div><div class="faq__item"><button class="faq__q" aria-expanded="false">Can you manage large, specialised or complex cargo?<span class="faq__plus"></span></button><div class="faq__a"><p>Yes. We coordinate shipments with specific handling requirements — including large, heavy or operationally complex cargo — with solutions planned around each shipment’s needs.</p></div></div><div class="faq__item"><button class="faq__q" aria-expanded="false">How can I request a logistics quote?<span class="faq__plus"></span></button><div class="faq__a"><p>Share your shipment details — cargo type, dimensions or weight, pickup location, destination and preferred timeline — through our enquiry form or by phone, and we will come back with the right solution.</p></div></div></div>
+  </div>
+</section>
+</main>
+<include src="partials/footer.html"></include>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" fill="none">
+  <!-- Top-down airliner, nose pointing right. Blueroute livery. -->
+  <defs>
+    <linearGradient id="fus" x1="0" y1="452" x2="0" y2="548" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#aeb8c8"/>
+      <stop offset=".22" stop-color="#e9edf3"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset=".78" stop-color="#e3e8ef"/>
+      <stop offset="1" stop-color="#9aa6b9"/>
+    </linearGradient>
+    <linearGradient id="wingU" x1="560" y1="470" x2="330" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e8ecf2"/>
+      <stop offset=".6" stop-color="#d5dbe5"/>
+      <stop offset="1" stop-color="#bcc5d3"/>
+    </linearGradient>
+    <linearGradient id="wingL" x1="560" y1="530" x2="330" y2="930" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#dde2ea"/>
+      <stop offset=".6" stop-color="#c9d0dc"/>
+      <stop offset="1" stop-color="#aeb8c8"/>
+    </linearGradient>
+    <linearGradient id="eng" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8d98ab"/>
+      <stop offset=".45" stop-color="#eef1f6"/>
+      <stop offset="1" stop-color="#7c879b"/>
+    </linearGradient>
+    <linearGradient id="livery" x1="80" y1="0" x2="380" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b2bb8"/>
+      <stop offset=".6" stop-color="#1f63d6"/>
+      <stop offset="1" stop-color="#1f63d6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fin" x1="70" y1="0" x2="230" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b2bb8"/>
+      <stop offset="1" stop-color="#2f7bff"/>
+    </linearGradient>
+  </defs>
+
+  <!-- horizontal stabilisers -->
+  <path d="M232 470 L150 300 Q140 284 120 286 L100 288 Q92 290 96 302 L150 474 Z" fill="url(#wingU)" stroke="#9aa6b9" stroke-width="1.5"/>
+  <path d="M232 530 L150 700 Q140 716 120 714 L100 712 Q92 710 96 698 L150 526 Z" fill="url(#wingL)" stroke="#9aa6b9" stroke-width="1.5"/>
+  <path d="M150 300 L100 288" stroke="#1f63d6" stroke-width="5" stroke-linecap="round"/>
+  <path d="M150 700 L100 712" stroke="#1f63d6" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- main wings -->
+  <path d="M630 462 L400 92 Q392 78 376 76 L330 70 Q318 69 320 82 L438 464 Z" fill="url(#wingU)" stroke="#97a3b6" stroke-width="1.6"/>
+  <path d="M630 538 L400 908 Q392 922 376 924 L330 930 Q318 931 320 918 L438 536 Z" fill="url(#wingL)" stroke="#97a3b6" stroke-width="1.6"/>
+  <!-- flaps / panel lines -->
+  <path d="M440 455 L345 135 M470 455 L392 190 M520 455 L452 248" stroke="#a7b1c2" stroke-width="1.2"/>
+  <path d="M440 545 L345 865 M470 545 L392 810 M520 545 L452 752" stroke="#9ba6b8" stroke-width="1.2"/>
+  <path d="M440 455 L366 210 L388 206 L462 455" fill="#c6cdd8" opacity=".7"/>
+  <path d="M440 545 L366 790 L388 794 L462 545" fill="#b5bdca" opacity=".7"/>
+  <!-- winglets -->
+  <path d="M330 70 L318 46 Q316 40 324 42 L378 78" fill="#1f63d6"/>
+  <path d="M330 930 L318 954 Q316 960 324 958 L378 922" fill="#0b2bb8"/>
+  <!-- leading-edge highlight -->
+  <path d="M630 462 L400 92" stroke="#ffffff" stroke-width="3" opacity=".8"/>
+  <path d="M630 538 L400 908" stroke="#ffffff" stroke-width="2" opacity=".45"/>
+
+  <!-- engines (forward of wing) -->
+  <g>
+    <rect x="462" y="262" width="118" height="46" rx="20" fill="url(#eng)" stroke="#7a859a" stroke-width="1.5"/>
+    <rect x="566" y="266" width="18" height="38" rx="8" fill="#2b3346"/>
+    <rect x="452" y="272" width="16" height="26" rx="6" fill="#5d687d"/>
+    <path d="M478 270 H560" stroke="#1f63d6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g>
+    <rect x="462" y="692" width="118" height="46" rx="20" fill="url(#eng)" stroke="#7a859a" stroke-width="1.5"/>
+    <rect x="566" y="696" width="18" height="38" rx="8" fill="#2b3346"/>
+    <rect x="452" y="702" width="16" height="26" rx="6" fill="#5d687d"/>
+    <path d="M478 730 H560" stroke="#1f63d6" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- fuselage -->
+  <path d="M948 500 C948 468 920 454 872 454 L210 454 C160 454 118 476 78 493 L72 500 L78 507 C118 524 160 546 210 546 L872 546 C920 546 948 532 948 500 Z" fill="url(#fus)" stroke="#8e9ab0" stroke-width="1.6"/>
+  <!-- tail livery -->
+  <path d="M78 493 C118 476 160 454 210 454 L380 454 L380 546 L210 546 C160 546 118 524 78 507 L72 500 Z" fill="url(#livery)" opacity=".95"/>
+  <!-- vertical fin seen from above -->
+  <path d="M74 500 C110 492 170 492 238 496 L238 504 C170 508 110 508 74 500 Z" fill="url(#fin)"/>
+  <!-- wing box / belly fairing -->
+  <path d="M640 470 Q600 462 430 470 L430 530 Q600 538 640 530 Z" fill="#dfe4ec" opacity=".55"/>
+  <!-- spine highlight -->
+  <path d="M230 500 H900" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+  <!-- panel seams -->
+  <path d="M300 456 V544 M640 456 V544 M800 456 V544" stroke="#c3cad6" stroke-width="1.2"/>
+  <!-- cockpit -->
+  <path d="M902 474 Q930 478 936 500 Q930 522 902 526 Q912 500 902 474 Z" fill="#14213d"/>
+  <path d="M906 480 Q924 484 928 496" stroke="#4d7fe0" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- wordmark on crown -->
+  <text x="700" y="512" text-anchor="middle" font-family="Saira, 'Helvetica Neue', Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="3" fill="#14317f">BLUEROUTE</text>
+  <path d="M560 487 H585 M560 513 H585" stroke="#1f63d6" stroke-width="3" stroke-linecap="round"/>
+  <!-- nav lights -->
+  <circle cx="322" cy="58" r="5" fill="#ff3b3b"/>
+  <circle cx="322" cy="942" r="5" fill="#2bd46a"/>
+</svg>

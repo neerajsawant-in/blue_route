@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gallery — Blueroute Logistics</title>
+<meta name="description" content="Photos of the Blueroute Logistics fleet, facilities and freight.">
+<include src="partials/head.html"></include>
+</head>
+<body data-page="gallery">
+<include src="partials/header.html"></include>
+<main>
+<section class="phero on-dark">
+  <div class="phero__bg"><div class="phero__dots"></div></div>
+  <svg class="phero__route" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="routeGrad" x1="0" x2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity="0"/><stop offset=".3" stop-color="#2f7bff"/><stop offset="1" stop-color="#7ccff2"/></linearGradient></defs>
+    <path class="path-bg"/><path class="path-fg"/>
+    <g class="n"><circle class="node-ring" r="6"/><circle class="node" r="3.5"/></g>
+    <g class="n"><circle class="node-ring" r="6"/><circle class="node" r="3.5"/></g>
+    <g class="n"><circle class="node-ring" r="6"/><circle class="node" r="3.5"/></g>
+  </svg>
+  <img class="phero__plane" src="assets/img/plane-top.svg" alt="" aria-hidden="true">
+  
+  <div class="container">
+    <div class="crumbs" data-fade><a href="index.html">Home</a><span>/</span><span>Gallery</span></div>
+    <div class="phero__row">
+      <h1 class="h-xl" data-split>Moments <span class="accent">on the move</span></h1>
+      <div class="phero__aside" data-fade=".15"><p>A look at the fleet, facilities and freight that keep our customers’ supply chains running.</p></div>
+    </div>
+  </div>
+</section>
+<section class="section on-light">
+  <div class="container">
+    <div class="filters"><button class="filter is-active" data-filter="all">All</button><button class="filter" data-filter="road">Road</button><button class="filter" data-filter="rail">Rail</button><button class="filter" data-filter="air">Air</button><button class="filter" data-filter="sea">Sea</button><button class="filter" data-filter="warehousing">Warehousing</button></div>
+    <div class="masonry" data-stagger><figure class="gitem" data-cat="road warehousing"><img src="assets/img/truck.jpg" alt="Fleet at the distribution centre" loading="lazy"><figcaption><span>Fleet at the distribution centre</span><span class="label label--plain">road</span></figcaption></figure><figure class="gitem" data-cat="rail"><img src="assets/img/train.jpg" alt="Container rail" loading="lazy"><figcaption><span>Container rail</span><span class="label label--plain">rail</span></figcaption></figure><figure class="gitem" data-cat="road"><img src="assets/img/truck-forest.jpg" alt="Highway linehaul" loading="lazy"><figcaption><span>Highway linehaul</span><span class="label label--plain">road</span></figcaption></figure><figure class="gitem" data-cat="air"><img src="assets/img/cargo-plane.jpg" alt="Air cargo loading" loading="lazy"><figcaption><span>Air cargo loading</span><span class="label label--plain">air</span></figcaption></figure><figure class="gitem" data-cat="warehousing"><img src="assets/img/warehouse.png" alt="Warehousing & storage" loading="lazy"><figcaption><span>Warehousing & storage</span><span class="label label--plain">warehousing</span></figcaption></figure><figure class="gitem" data-cat="sea"><img src="assets/img/ship.webp" alt="Ocean freight" loading="lazy"><figcaption><span>Ocean freight</span><span class="label label--plain">sea</span></figcaption></figure><figure class="gitem" data-cat="warehousing"><img src="assets/img/supply-chain.png" alt="Supply chain solutions" loading="lazy"><figcaption><span>Supply chain solutions</span><span class="label label--plain">warehousing</span></figcaption></figure><figure class="gitem" data-cat="road"><img src="assets/img/ecommerce.png" alt="E-commerce logistics" loading="lazy"><figcaption><span>E-commerce logistics</span><span class="label label--plain">road</span></figcaption></figure><figure class="gitem" data-cat="warehousing"><img src="assets/img/value-added.png" alt="Value-added services" loading="lazy"><figcaption><span>Value-added services</span><span class="label label--plain">warehousing</span></figcaption></figure></div>
+  </div>
+</section>
+<div class="lightbox" role="dialog" aria-label="Image viewer">
+  <button class="lightbox__btn lightbox__close" aria-label="Close">✕</button>
+  <button class="lightbox__btn lightbox__prev" aria-label="Previous">←</button>
+  <div><img src="" alt=""><div class="lightbox__cap"></div></div>
+  <button class="lightbox__btn lightbox__next" aria-label="Next">→</button>
+</div>
+
+<section class="cta on-dark">
+  <div class="cta__glow"></div>
+  <div class="container">
+    <div class="label">Secure your shipments with Blueroute</div>
+    <h2 class="h-display" data-split>Your next shipment <span class="accent">starts here.</span></h2>
+    <div class="cta__actions" data-fade>
+      <a class="btn btn--solid" href="enquiry.html" >Get a quote<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn" href="tel:+919892272769" >Call 98922 72769<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+<include src="partials/footer.html"></include>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
