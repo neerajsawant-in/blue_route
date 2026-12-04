@@ -1,12 +1,12 @@
 import { contactSchema } from '@blueroute/shared';
-import { COUNTRIES } from '../../data/content';
+import { COMPANY, COUNTRIES } from '../../data/content';
 import { useForm } from './useForm';
 import { Field, FormSuccess, ServiceChecks, SubmitRow } from './Fields';
 
 export function ContactForm() {
   const { values, errors, status, bind, toggle, onSubmit } = useForm(contactSchema, '/contact', {
     services: [] as string[], name: '', phone: '', email: '', street: '', apartment: '', city: '', state: '', zip: '', country: 'India', website: '', message: '',
-  });
+  }, { to: COMPANY.enquiryEmail, subject: 'Appointment request — website' });
 
   if (status.state === 'done') return <FormSuccess result={status.result} />;
 

@@ -1,4 +1,5 @@
 import { INCOTERMS, TRANSPORT_MODES, enquirySchema } from '@blueroute/shared';
+import { COMPANY } from '../../data/content';
 import { useForm } from './useForm';
 import { Field, FormSuccess, ServiceChecks, SubmitRow } from './Fields';
 
@@ -7,7 +8,7 @@ export type TradeType = 'Import' | 'Export';
 export function EnquiryForm({ type }: { type: TradeType }) {
   const { values, errors, status, bind, toggle, onSubmit } = useForm(enquirySchema, '/enquiries', {
     services: [] as string[], name: '', company: '', phone: '', email: '', origin: '', destination: '', mode: '', cargo: '', weight: '', dimensions: '', readyDate: '', incoterms: '', message: '',
-  });
+  }, { to: COMPANY.email, subject: `${type} enquiry — website` });
 
   if (status.state === 'done') return <FormSuccess result={status.result} />;
 

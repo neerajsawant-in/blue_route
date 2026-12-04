@@ -27,7 +27,10 @@ const router = createBrowserRouter([
       { path: '*', element: page(<NotFound />) },
     ],
   },
-]);
+], {
+  // "/" normally; "/blue_route" on GitHub Pages (Vite's base path without the trailing slash).
+  basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/',
+});
 
 export default function App() {
   return <RouterProvider router={router} />;
