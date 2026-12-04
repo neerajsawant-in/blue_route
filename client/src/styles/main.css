@@ -412,7 +412,7 @@ input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 600px) { .footer__top { grid-template-columns: 1fr; } .footer__bar { flex-direction: column; } }
 
 /* ---------- INNER PAGE HERO ---------- */
-.phero { position: relative; background: var(--ink); color: #fff; overflow: hidden; min-height: 92svh; display: flex; align-items: flex-end; padding: 190px 0 90px; }
+.phero { position: relative; background: var(--ink); color: #fff; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 190px 0 90px; }
 .phero__bg { position: absolute; inset: 0; z-index: 0; }
 .phero__bg::after { content: ""; position: absolute; inset: 0; background:
   radial-gradient(80% 70% at 85% 110%, rgba(31,99,214,.65), transparent 60%),
@@ -431,7 +431,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .phero__row { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
 .phero__aside { max-width: 380px; color: rgba(255,255,255,.7); padding-bottom: 8px; }
 .phero__aside .btn { margin-top: 24px; }
-@media (max-width: 900px) { .phero__row { grid-template-columns: 1fr; } .phero { min-height: 80svh; } }
+@media (max-width: 900px) { .phero__row { grid-template-columns: 1fr; } }
 
 /* mini truck driving on hero ground (services) */
 .phero__ground { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: repeating-linear-gradient(90deg, rgba(124,207,242,.4) 0 40px, transparent 40px 80px); z-index: 2; }
