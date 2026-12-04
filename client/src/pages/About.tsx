@@ -18,7 +18,7 @@ export default function About() {
 
   return (
     <div ref={ref}>
-      <Seo title="About us — Blueroute Logistics" description="About Blueroute Logistics India Pvt. Ltd. — our story, strengths, vision and mission." />
+      <Seo path="/about" />
       <PageHero
         crumb="About us"
         title={<>Your trusted partner for <span className="accent">freight forwarding</span> and logistics</>}

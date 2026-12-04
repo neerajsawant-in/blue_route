@@ -10,7 +10,7 @@ export default function NotFound() {
   usePageMotion(ref, routeHero);
   return (
     <div ref={ref}>
-      <Seo title="Page not found — Blueroute Logistics" description="This route doesn’t exist." />
+      <Seo path="/404" />
       <PageHero
         crumb="404"
         title={<>Off the <span className="accent">route</span></>}

@@ -14,7 +14,7 @@ export default function Services() {
 
   return (
     <div ref={ref}>
-      <Seo title="Services — Blueroute Logistics" description="Transportation, express distribution, warehousing, supply chain, value-added and e-commerce logistics from Blueroute Logistics." />
+      <Seo path="/services" />
       <PageHero
         truck
         crumb="Services"

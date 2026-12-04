@@ -1,16 +1,15 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { fieldErrors, type ApiSuccess, type z } from '@blueroute/shared';
-import { openMailto, postJson, STATIC_FORMS } from '../../lib/api';
+import { postJson, sendToInbox, STATIC_FORMS } from '../../lib/api';
 import { scrollTo } from '../../lib/motion';
 
 type Values = Record<string, string | string[]>;
-/** `result` is the saved record, or null when the form was handed to the visitor's email app. */
-type Status = { state: 'idle' | 'sending' } | { state: 'done'; result: ApiSuccess | null } | { state: 'error'; message: string };
+type Status = { state: 'idle' | 'sending' } | { state: 'done'; result: ApiSuccess } | { state: 'error'; message: string };
 
 /**
  * Controlled form state validated with the same Zod schema the API uses.
- * With an API it returns the server's reference number; on a static build
- * (GitHub Pages) it opens a pre-filled email to `mail.to` instead.
+ * With an API it saves to MongoDB; on a static build (GitHub Pages) it emails
+ * the details straight to `mail.to`. Either way it returns a reference number.
  */
 export function useForm<V extends Values>(schema: z.ZodType, endpoint: string, initial: V, mail: { to: string; subject: string }) {
   const [values, setValues] = useState<V>(initial);
@@ -54,13 +53,10 @@ export function useForm<V extends Values>(schema: z.ZodType, endpoint: string, i
       focusFirstError(errs);
       return;
     }
-    if (STATIC_FORMS) {
-      openMailto(mail.to, mail.subject, parsed.data as Record<string, unknown>);
-      setStatus({ state: 'done', result: null });
-      return;
-    }
     setStatus({ state: 'sending' });
-    const res = await postJson(endpoint, parsed.data);
+    const res = STATIC_FORMS
+      ? await sendToInbox(mail.to, mail.subject, parsed.data as Record<string, unknown>)
+      : await postJson(endpoint, parsed.data);
     if (res.ok) {
       setStatus({ state: 'done', result: res });
       return;

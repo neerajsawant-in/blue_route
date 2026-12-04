@@ -31,11 +31,11 @@ jobs:
         run: npm run build -w client
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
+          # Canonical links, sitemap and share cards; set a SITE_URL variable when a custom domain is added.
+          SITE_URL: ${{ vars.SITE_URL || format('https://{0}.github.io/{1}/', github.repository_owner, github.event.repository.name) }}
           VITE_STATIC: '1'
-          # Optional: point forms at a hosted API instead of email.
+          # Optional: send forms to a hosted API (MongoDB) instead of emailing the inbox.
           VITE_API_URL: ${{ vars.VITE_API_URL }}
-      - name: SPA fallback for deep links
-        run: cp client/dist/index.html client/dist/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: client/dist

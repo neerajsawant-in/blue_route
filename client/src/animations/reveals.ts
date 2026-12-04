@@ -66,7 +66,7 @@ export function initReveals(root: HTMLElement): void {
 export function initMagnetic(root: HTMLElement): () => void {
   if (!canHover() || reduceMotion) return () => {};
   const offs: Array<() => void> = [];
-  $$('.btn, .socials a, .svc__go', root).forEach((el) => {
+  $$('.btn, .svc__go', root).forEach((el) => {
     const xTo = gsap.quickTo(el, 'x', { duration: 0.6, ease: 'elastic.out(1,.4)' });
     const yTo = gsap.quickTo(el, 'y', { duration: 0.6, ease: 'elastic.out(1,.4)' });
     const move = (e: MouseEvent): void => {

@@ -24,7 +24,7 @@ export default function Contact() {
 
   return (
     <div ref={ref}>
-      <Seo title="Contact — Blueroute Logistics" description="Call, email or book an appointment with Blueroute Logistics, CBD Belapur, Navi Mumbai." />
+      <Seo path="/contact" />
       <PageHero crumb="Contact" title={<>Get <span className="accent">in touch</span></>} text="Have a question or need support? Our team is here to help — call, write, or book an appointment below." />
 
       <section className="section on-light" style={{ paddingBottom: 0 }}>

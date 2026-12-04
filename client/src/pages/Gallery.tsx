@@ -53,7 +53,7 @@ export default function Gallery() {
 
   return (
     <div ref={ref}>
-      <Seo title="Gallery — Blueroute Logistics" description="Fleet, facilities and freight from Blueroute Logistics." />
+      <Seo path="/gallery" />
       <PageHero
         crumb="Gallery"
         title={<>Moments <span className="accent">on the move</span></>}

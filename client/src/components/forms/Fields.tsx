@@ -48,21 +48,12 @@ export function SubmitRow({ note, sending, error, children }: { note: string; se
   );
 }
 
-/** Confirmation card: the MongoDB reference number, or (static hosting) a prompt to send the drafted email. */
-export function FormSuccess({ result }: { result: ApiSuccess | null }) {
+/** Confirmation card with the request's reference number. */
+export function FormSuccess({ result }: { result: ApiSuccess }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(() => {
     gsap.from(ref.current, { y: 30, autoAlpha: 0, duration: 0.8, ease: 'expo.out', onComplete: () => ScrollTrigger.refresh() });
   });
-  if (!result) {
-    return (
-      <div className="form-success is-on" ref={ref} role="status">
-        <div className="label">Almost done</div>
-        <h3 className="h-md">Your email app has opened with your details.</h3>
-        <p style={{ color: 'rgba(255,255,255,.7)' }}>Press send and our team will reply within one business day. Nothing opened? Email <a href={`mailto:${COMPANY.email}`} style={{ color: '#fff' }}>{COMPANY.email}</a> or call {COMPANY.phones[0].label}.</p>
-      </div>
-    );
-  }
   return (
     <div className="form-success is-on" ref={ref} role="status">
       <div className="label">Request received · Ref {result.reference}</div>

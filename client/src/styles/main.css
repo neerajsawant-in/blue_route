@@ -400,10 +400,6 @@ input, select, textarea { font: inherit; color: inherit; }
 .footer a:hover { color: var(--cyan); }
 .footer__brand p { color: rgba(255,255,255,.6); max-width: 340px; margin: 22px 0 28px; font-size: 15px; }
 .footer__brand .brand img { width: 64px; height: 64px; }
-.socials { display: flex; gap: 10px; }
-.socials a { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-dark); display: grid; place-items: center; transition: background .4s, border-color .4s; }
-.socials a:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
-.socials svg { width: 16px; height: 16px; }
 .footer__contact li { color: rgba(255,255,255,.75); font-size: 15px; }
 .footer__mega { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; font-size: 19.5vw; line-height: .78; letter-spacing: -.03em; white-space: nowrap; text-align: center;
   background: linear-gradient(180deg, rgba(124,207,242,.9), rgba(31,99,214,.6) 50%, rgba(4,8,23,0) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: -3.5vw; user-select: none; }

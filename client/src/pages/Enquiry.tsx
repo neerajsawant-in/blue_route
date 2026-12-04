@@ -50,7 +50,7 @@ export default function Enquiry() {
 
   return (
     <div ref={ref}>
-      <Seo title="Import / Export enquiry — Blueroute Logistics" description="Request an import or export quote from Blueroute Logistics: freight, customs clearance and delivery." />
+      <Seo path="/enquiry" />
       <PageHero
         crumb="Import / Export Enquiry"
         title={<>Your next shipment <span className="accent">starts here</span></>}

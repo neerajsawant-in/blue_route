@@ -20,10 +20,7 @@ export default function Home() {
 
   return (
     <div ref={ref}>
-      <Seo
-        title="Blueroute Logistics — Delivering excellence across every route"
-        description="Blueroute Logistics India Pvt. Ltd. — freight forwarding, transportation, warehousing and supply chain solutions across India and beyond."
-      />
+      <Seo path="/" />
 
       <section className="hero on-dark">
         <Globe />
