@@ -48,7 +48,7 @@ export default function Home() {
         <div className="container">
           <div className="intro">
             <div>
-              <div className="intro__img" data-parallax=""><img src={truckImg} alt="Blueroute truck outside a warehouse" /></div>
+              <div className="intro__img img-reveal"><img src={truckImg} alt="Blueroute Logistics branded truck outside a warehouse" loading="lazy" decoding="async" /></div>
               <Split className="h-xl"><span className="muted-word">We move freight.</span><br />We own the outcome.</Split>
             </div>
             <div className="intro__copy" style={{ paddingTop: 12 }}>
