@@ -21,9 +21,9 @@ export default function About() {
       <Seo path="/about" />
       <PageHero
         crumb="About us"
-        title={<>Your trusted partner for <span className="accent">freight forwarding</span> and logistics</>}
+        title={<>Your trusted partner for <span className="accent">truck transport</span> and logistics</>}
         text="A fast-growing, customer-focused logistics and supply chain company delivering reliable, efficient and flexible transport across India and beyond."
-        action={<Btn solid to="/contact">Talk with us</Btn>}
+        action={<Btn solid to="/enquiry">Get a free quote</Btn>}
       />
 
       <section className="section on-light">

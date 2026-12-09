@@ -18,8 +18,8 @@ export default function Services() {
       <PageHero
         truck
         crumb="Services"
-        title={<>Global <span className="accent">supply chain</span> network</>}
-        text="Built for businesses that keep moving — efficient transportation, freight forwarding and logistics coordination that reduce delays and improve shipment visibility across India and global markets."
+        title={<>Truck transport and <span className="accent">logistics</span> services</>}
+        text="Built for businesses that keep moving — FTL and PTL truck transport, freight forwarding and logistics coordination that reduce delays and improve shipment visibility across India and global markets."
         action={<Btn solid to="/enquiry">Get a quote</Btn>}
       />
 

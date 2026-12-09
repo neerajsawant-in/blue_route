@@ -1,5 +1,6 @@
 import type { IconName } from '../components/Icon';
 import type { CSSProperties } from 'react';
+import { SERVICE_TEXT, type ServiceText } from './services';
 import truckImg from '../assets/img/truck.jpg';
 import truckBridgeImg from '../assets/img/truck-bridge.jpg';
 import trainImg from '../assets/img/train.jpg';
@@ -20,64 +21,21 @@ export const NAV = [
   { to: '/contact', label: 'Contact' },
 ] as const;
 
-export interface Service {
-  id: string;
-  num: string;
-  title: string;
-  icon: IconName;
-  short: string;
-  long: string;
-  tags: string[];
-  image?: { src: string; alt: string };
-}
+export type Service = ServiceText & { image?: { src: string; alt: string } };
 
-export const SERVICES: Service[] = [
-  {
-    id: 'transport', num: '01', title: 'Transportation Services', icon: 'truck',
-    short: 'Full Truck Load (FTL), Part Truck Load (PTL) and Milk Run services for all major industries with on-time delivery.',
-    long: 'Our transportation solutions ensure efficient cargo movement, optimised routes, real-time shipment coordination and reliable delivery across locations — helping businesses reduce transit delays and manage logistics efficiently.',
-    tags: ['FTL', 'PTL', 'Milk run', 'Route optimisation'],
-    image: { src: truckImg, alt: 'Blueroute truck at a warehouse' },
-  },
-  {
-    id: 'express', num: '02', title: 'Express Distribution', icon: 'bolt',
-    short: 'Time-bound express delivery across India ensuring speed and reliability for your urgent shipments.',
-    long: 'Fast transit, efficient route planning, shipment tracking and dependable last-mile delivery — so time-sensitive consignments meet critical deadlines and move smoothly from origin to destination.',
-    tags: ['Time-bound', 'Pan-India', 'Last mile', 'Tracking'],
-    image: { src: truckBridgeImg, alt: 'Truck crossing a bridge at sunset' },
-  },
-  {
-    id: 'warehousing', num: '03', title: 'Warehousing & Storage', icon: 'warehouse',
-    short: 'Safe, secure and well-managed warehousing facilities with inventory management and order fulfilment.',
-    long: 'Organised stock handling, efficient inventory control, secure storage, timely order processing and smooth distribution — helping you optimise your supply chain and keep products consistently available.',
-    tags: ['Inventory', 'Fulfilment', 'Secure storage', 'Distribution'],
-    image: { src: svcWarehousingImg, alt: 'Trailers and containers lined up at warehouse loading docks' },
-  },
-  {
-    id: 'supply-chain', num: '04', title: 'Supply Chain Solutions', icon: 'link',
-    short: 'End-to-end supply chain management designed to optimise operations and reduce costs.',
-    long: 'We connect procurement, transportation, warehousing, inventory and distribution, giving you better coordination and visibility while minimising disruptions and keeping goods moving reliably.',
-    tags: ['End-to-end', 'Visibility', 'Cost control', 'Coordination'],
-    image: { src: svcSupplyChainImg, alt: 'Global supply chain map linking truck, rail, air and sea freight' },
-  },
-  {
-    id: 'value-added', num: '05', title: 'Value Added Services', icon: 'box',
-    short: 'Packaging, labelling, kitting, customisation and other value-added services for diverse business needs.',
-    long: 'Product preparation, order processing and shipment readiness handled by one team — improving operational efficiency, maintaining quality standards and delivering a seamless customer experience.',
-    tags: ['Packaging', 'Labelling', 'Kitting', 'Customisation'],
-    image: { src: svcValueAddedImg, alt: 'Hand turning a dial labelled value up to max' },
-  },
-  {
-    id: 'ecommerce', num: '06', title: 'E-commerce Logistics', icon: 'cart',
-    short: 'Specialised solutions for e-commerce businesses with fast and reliable delivery across India.',
-    long: 'From inventory to doorstep: fast order processing, flexible delivery options and reliable reverse logistics built around the pace of online retail.',
-    tags: ['D2C', 'Order processing', 'Returns', 'Pan-India'],
-    image: { src: svcEcommerceImg, alt: 'Warehouse manager tracking orders on a tablet dashboard' },
-  },
-];
+const SERVICE_IMAGES: Record<string, Service['image']> = {
+  'transport': { src: truckImg, alt: 'Blueroute Logistics truck at a warehouse' },
+  'express': { src: truckBridgeImg, alt: 'Truck crossing a bridge at sunset' },
+  'warehousing': { src: svcWarehousingImg, alt: 'Trailers and containers lined up at warehouse loading docks' },
+  'supply-chain': { src: svcSupplyChainImg, alt: 'Global supply chain map linking truck, rail, air and sea freight' },
+  'value-added': { src: svcValueAddedImg, alt: 'Hand turning a dial labelled value up to max' },
+  'ecommerce': { src: svcEcommerceImg, alt: 'Warehouse manager tracking orders on a tablet dashboard' },
+};
+
+export const SERVICES: Service[] = SERVICE_TEXT.map((s) => ({ ...s, image: SERVICE_IMAGES[s.id] }));
 
 export const MARQUEE = [
-  'Transportation Services', 'Express Distribution', 'Warehousing & Storage', 'Supply Chain Solutions',
+  'Truck Transportation', 'Express Distribution', 'Warehousing & Storage', 'Supply Chain Solutions',
   'Value Added Services', 'E-commerce Logistics', 'Customs Clearance', 'Air · Sea · Road · Rail',
 ];
 
@@ -126,16 +84,7 @@ export const TEAM = [
   { name: 'Director 3', role: 'Managing Director' },
 ];
 
-export const FAQS = [
-  { q: 'What services does Blueroute Logistics provide?', a: 'Blueroute Logistics delivers reliable end-to-end logistics solutions designed to keep businesses moving. Our services cover freight forwarding, transportation, customs support, warehousing, distribution and supply chain coordination.' },
-  { q: 'Which industries does Blueroute Logistics serve?', a: 'We work with businesses across a wide range of industries, supporting supply chains with flexible logistics solutions tailored to different cargo requirements, timelines and operational needs.' },
-  { q: 'What freight and transportation options are available?', a: 'Depending on your shipment requirements, we can support movements through air, sea, road and multimodal transport, helping you choose an efficient route for your cargo.' },
-  { q: 'Can Blueroute Logistics assist with customs procedures?', a: 'Yes. Our team supports your import and export shipments with customs-related coordination and documentation, helping make the clearance process smoother and more efficient.' },
-  { q: 'How is the cost of a shipment determined?', a: 'Shipment costs vary with cargo dimensions, weight, route, origin and destination, transport mode, service requirements and prevailing market conditions.' },
-  { q: 'Do you provide warehousing and distribution support?', a: 'Yes. Our logistics support can include storage, inventory handling, order fulfilment and distribution, helping businesses manage their products efficiently across the supply chain.' },
-  { q: 'Can you manage large, specialised or complex cargo?', a: 'Yes. We coordinate shipments with specific handling requirements — including large, heavy or operationally complex cargo — with solutions planned around each shipment’s needs.' },
-  { q: 'How can I request a logistics quote?', a: 'Share your shipment details — cargo type, dimensions or weight, pickup location, destination and preferred timeline — through our enquiry form or by phone, and we will come back with the right solution.' },
-];
+export { FAQS } from './faq';
 
 export const MODES = [
   { img: truckImg, alt: 'Road freight', label: 'FTL, PTL & milk runs', title: 'Road' },

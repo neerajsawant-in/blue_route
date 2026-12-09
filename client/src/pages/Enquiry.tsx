@@ -52,8 +52,8 @@ export default function Enquiry() {
     <div ref={ref}>
       <Seo path="/enquiry" />
       <PageHero
-        crumb="Import / Export Enquiry"
-        title={<>Your next shipment <span className="accent">starts here</span></>}
+        crumb="Get a quote"
+        title={<>Get your <span className="accent">freight quote</span></>}
         text="From first-time importers to established global businesses, Blueroute makes international trade simpler with reliable import and export logistics."
         action={<Btn solid href="#enquiry-form">Start enquiry</Btn>}
       />

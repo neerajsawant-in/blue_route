@@ -1,4 +1,6 @@
 import { COMPANY } from './company';
+import { FAQS } from './faq';
+import { SERVICE_TEXT } from './services';
 
 /**
  * Search metadata for every page. Used in two places:
@@ -12,6 +14,12 @@ export interface PageMeta {
   path: string;
   title: string;
   description: string;
+  /** The page's visible H1, repeated in the crawler-readable HTML and breadcrumbs. */
+  h1?: string;
+  /** Breadcrumb label for inner pages. */
+  crumb?: string;
+  /** The page shows the FAQ section (adds FAQPage structured data). */
+  faq?: boolean;
   /** Keep out of search results (404). */
   noindex?: boolean;
   changefreq?: 'weekly' | 'monthly' | 'yearly';
@@ -21,44 +29,57 @@ export interface PageMeta {
 export const SITE_NAME = 'Blueroute Logistics';
 /** Social-share preview image, served from client/public. */
 export const OG_IMAGE = 'og-image.jpg';
+const PHONE = COMPANY.phones[0].label;
 
 export const PAGES: readonly PageMeta[] = [
   {
     path: '/',
-    title: 'Blueroute Logistics | Freight Forwarding & Logistics Company in Navi Mumbai',
-    description:
-      'Blueroute Logistics India Pvt. Ltd. — freight forwarding, road transportation, customs clearance, warehousing and supply chain solutions from Navi Mumbai to India and the world.',
+    title: 'Truck Transport & Logistics Company in Navi Mumbai | Blueroute',
+    description: `Truck transport & logistics company in Navi Mumbai: FTL & PTL trucking across India, freight forwarding, customs and warehousing. Call ${PHONE}.`,
+    h1: 'Truck logistics across every route',
+    faq: true,
     changefreq: 'monthly',
     priority: 1,
   },
   {
     path: '/about',
-    title: 'About Us | Blueroute Logistics India Pvt. Ltd.',
+    title: 'About Blueroute Logistics | Truck Transport, Navi Mumbai',
     description:
-      'Meet Blueroute Logistics: a Navi Mumbai freight forwarding and logistics partner built on reliable, efficient, safe and on-time delivery. Our story, strengths, vision and mission.',
+      'Blueroute Logistics India Pvt. Ltd. is a Navi Mumbai truck transport, freight forwarding and logistics company built on reliable, efficient, safe and on-time delivery across India.',
+    h1: 'Your trusted partner for truck transport and logistics',
+    crumb: 'About us',
+    faq: true,
     changefreq: 'yearly',
     priority: 0.7,
   },
   {
     path: '/services',
-    title: 'Logistics Services: Transport, Warehousing & Supply Chain | Blueroute Logistics',
+    title: 'Truck Transport (FTL/PTL) & Logistics Services | Blueroute',
     description:
-      'Transportation, express distribution, warehousing and storage, supply chain solutions, value-added services and e-commerce logistics across India and global markets.',
+      'Truck transportation (FTL, PTL, milk run), express distribution, warehousing, supply chain, value-added and e-commerce logistics services from Navi Mumbai across India.',
+    h1: 'Truck transport and logistics services',
+    crumb: 'Services',
+    faq: true,
     changefreq: 'monthly',
     priority: 0.9,
   },
   {
     path: '/enquiry',
-    title: 'Import & Export Freight Quote | Blueroute Logistics',
+    title: 'Get a Truck Transport & Freight Quote | Blueroute Logistics',
     description:
-      'Request an import or export quote for sea, air or road freight with customs clearance and door delivery. Quotes usually within one business day.',
+      'Get a quote for truck transport, sea or air freight with customs clearance and door delivery. Quotes usually within one business day.',
+    h1: 'Get your freight quote',
+    crumb: 'Get a quote',
+    faq: true,
     changefreq: 'monthly',
     priority: 0.9,
   },
   {
     path: '/contact',
     title: 'Contact Blueroute Logistics | CBD Belapur, Navi Mumbai',
-    description: `Call ${COMPANY.phones[0].label}, email ${COMPANY.email} or book an appointment with Blueroute Logistics at ${COMPANY.shortAddress}.`,
+    description: `Call ${PHONE}, email ${COMPANY.email} or visit Blueroute Logistics at ${COMPANY.shortAddress}. Open Monday to Saturday, 9:00 am to 6:30 pm.`,
+    h1: 'Get in touch',
+    crumb: 'Contact',
     changefreq: 'yearly',
     priority: 0.8,
   },
@@ -76,29 +97,35 @@ export const pageMeta = (path: string): PageMeta => PAGES.find((p) => p.path ===
 /** Absolute URL of a route; inner pages end in "/" to match the folders GitHub Pages serves. */
 export const pageUrl = (siteUrl: string, path: string): string => siteUrl.replace(/\/?$/, '/') + (path === '/' ? '' : `${path.slice(1)}/`);
 
-/** schema.org data for Google's business panel and rich results. */
+const rootOf = (siteUrl: string): string => siteUrl.replace(/\/?$/, '/');
+const ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: 'C-201, 2nd Floor, Belapur Railway Station Complex, Tower-8, CBD Belapur',
+  addressLocality: 'Navi Mumbai',
+  addressRegion: 'Maharashtra',
+  postalCode: '400614',
+  addressCountry: 'IN',
+};
+
+/** schema.org data for Google's business panel, rich results and AI answer engines. */
 export function organizationJsonLd(siteUrl: string): Record<string, unknown> {
-  const root = siteUrl.replace(/\/?$/, '/');
+  const root = rootOf(siteUrl);
   return {
     '@context': 'https://schema.org',
     '@type': ['Organization', 'LocalBusiness'],
     '@id': `${root}#organization`,
     name: COMPANY.name,
-    alternateName: SITE_NAME,
+    alternateName: [SITE_NAME, 'Blueroute', 'Blue Route Logistics'],
+    description:
+      'Truck transport and logistics company in Navi Mumbai offering FTL and PTL trucking across India, freight forwarding, customs clearance, warehousing and supply chain solutions.',
     url: root,
     logo: `${root}favicon.png`,
     image: `${root}${OG_IMAGE}`,
     email: COMPANY.email,
-    telephone: COMPANY.phones.map((p) => p.tel),
+    telephone: COMPANY.phones[0].tel,
+    contactPoint: COMPANY.phones.map((p) => ({ '@type': 'ContactPoint', telephone: p.tel, contactType: 'sales', areaServed: 'IN' })),
     slogan: 'Reliable | Efficient | Safe | On-time.',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'C-201, 2nd Floor, Belapur Railway Station Complex, Tower-8, CBD Belapur',
-      addressLocality: 'Navi Mumbai',
-      addressRegion: 'Maharashtra',
-      postalCode: '400614',
-      addressCountry: 'IN',
-    },
+    address: ADDRESS,
     geo: { '@type': 'GeoCoordinates', latitude: 19.02, longitude: 73.04 },
     hasMap: COMPANY.mapsUrl,
     openingHoursSpecification: [
@@ -109,9 +136,78 @@ export function organizationJsonLd(siteUrl: string): Record<string, unknown> {
         closes: '18:30',
       },
     ],
-    areaServed: ['India', 'Worldwide'],
-    knowsAbout: ['Freight forwarding', 'Import and export logistics', 'Customs clearance', 'Road transportation', 'Warehousing', 'Supply chain management'],
+    areaServed: [
+      { '@type': 'City', name: 'Navi Mumbai' },
+      { '@type': 'City', name: 'Mumbai' },
+      { '@type': 'State', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
+    knowsAbout: ['Truck transport', 'Full Truck Load (FTL)', 'Part Truck Load (PTL)', 'Freight forwarding', 'Import and export logistics', 'Customs clearance', 'Warehousing', 'Supply chain management', 'E-commerce logistics'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Logistics services',
+      itemListElement: SERVICE_TEXT.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title, description: s.short } })),
+    },
   };
+}
+
+/** Every schema.org block for one page: business, site search box, breadcrumbs, services, FAQ. */
+export function jsonLdFor(siteUrl: string, page: PageMeta): Record<string, unknown>[] {
+  const root = rootOf(siteUrl);
+  const url = pageUrl(siteUrl, page.path);
+  const org = { '@id': `${root}#organization` };
+  const blocks: Record<string, unknown>[] = [organizationJsonLd(siteUrl)];
+  if (page.noindex) return blocks;
+  blocks.push({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: page.title,
+    description: page.description,
+    inLanguage: 'en-IN',
+    isPartOf: { '@type': 'WebSite', '@id': `${root}#website`, url: root, name: SITE_NAME, publisher: org },
+    about: org,
+  });
+  if (page.crumb) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: root },
+        { '@type': 'ListItem', position: 2, name: page.crumb, item: url },
+      ],
+    });
+  }
+  if (page.path === '/services') {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Blueroute Logistics services',
+      itemListElement: SERVICE_TEXT.map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: {
+          '@type': 'Service',
+          '@id': `${url}#${s.id}`,
+          name: s.title,
+          serviceType: s.title,
+          description: `${s.short} ${s.long}`,
+          provider: org,
+          areaServed: { '@type': 'Country', name: 'India' },
+          url: `${url}#${s.id}`,
+        },
+      })),
+    });
+  }
+  if (page.faq) {
+    blocks.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    });
+  }
+  return blocks;
 }
 
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -134,12 +230,72 @@ export function headTags(siteUrl: string, page: PageMeta): string {
     `<meta property="og:image" content="${root}${OG_IMAGE}" />`,
     `<meta property="og:image:width" content="1200" />`,
     `<meta property="og:image:height" content="630" />`,
-    `<meta property="og:image:alt" content="Blueroute Logistics branded truck at a warehouse" />`,
+    `<meta property="og:image:alt" content="Blueroute Logistics truck at a warehouse in Navi Mumbai" />`,
+    `<meta name="geo.region" content="IN-MH" />`,
+    `<meta name="geo.placename" content="Navi Mumbai" />`,
+    `<meta name="geo.position" content="19.02;73.04" />`,
+    `<meta name="ICBM" content="19.02, 73.04" />`,
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(page.title)}" />`,
     `<meta name="twitter:description" content="${esc(page.description)}" />`,
     `<meta name="twitter:image" content="${root}${OG_IMAGE}" />`,
-    `<script type="application/ld+json">${JSON.stringify(organizationJsonLd(siteUrl)).replace(/</g, '\\u003c')}</script>`,
+    ...jsonLdFor(siteUrl, page).map((d) => `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`),
   ];
   return tags.filter(Boolean).join('\n    ');
+}
+
+const NAV_LINKS: Array<[string, string]> = [['/', 'Home'], ['/about', 'About'], ['/services', 'Services'], ['/enquiry', 'Get a quote'], ['/contact', 'Contact']];
+
+/**
+ * Plain, readable HTML for each page, written inside #root at build time. Crawlers and AI
+ * assistants that don't run JavaScript read this; the app replaces it as soon as it starts.
+ * Text matches what the page shows, so it is not hidden or different content.
+ */
+export function crawlerBody(siteUrl: string, page: PageMeta): string {
+  const href = (path: string): string => pageUrl(siteUrl, path);
+  const services = SERVICE_TEXT.map(
+    (s) => `<li id="${s.id}"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p>${page.path === '/services' ? `<p>${esc(s.long)}</p>` : ''}</li>`,
+  ).join('');
+  const faq = page.faq
+    ? `<section><h2>Frequently asked questions</h2>${FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>`
+    : '';
+  const phones = COMPANY.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.label)}</a>`).join(' · ');
+  return [
+    `<div class="prerender">`,
+    `<nav aria-label="Main">${NAV_LINKS.map(([p, l]) => `<a href="${href(p)}">${l}</a>`).join(' ')}</nav>`,
+    `<main>`,
+    `<h1>${esc(page.h1 ?? page.title)}</h1>`,
+    `<p>${esc(page.description)}</p>`,
+    `<p><a href="${href('/enquiry')}">Get a free quote</a> · Call ${phones}</p>`,
+    page.path === '/contact' || page.noindex ? '' : `<section><h2>Our logistics services</h2><ul>${services}</ul></section>`,
+    faq,
+    `</main>`,
+    `<footer><p><strong>${esc(COMPANY.name)}</strong><br />${esc(COMPANY.address)}<br />${phones} · <a href="mailto:${COMPANY.email}">${COMPANY.email}</a><br />${esc(COMPANY.hours)}</p></footer>`,
+    `</div>`,
+  ].join('');
+}
+
+/** /llms.txt: a short, plain summary of the business for AI assistants (llmstxt.org). */
+export function llmsTxt(siteUrl: string): string {
+  const lines = [
+    `# ${COMPANY.name}`,
+    '',
+    '> Truck transport and logistics company in CBD Belapur, Navi Mumbai, India. Full Truck Load (FTL), Part Truck Load (PTL) and milk-run trucking across India, plus freight forwarding, customs clearance, warehousing and supply chain solutions.',
+    '',
+    `- Address: ${COMPANY.address}`,
+    `- Phone: ${COMPANY.phones.map((p) => p.label).join(', ')}`,
+    `- Email: ${COMPANY.email}`,
+    `- Hours: ${COMPANY.hours}`,
+    `- Get a quote: ${pageUrl(siteUrl, '/enquiry')}`,
+    '',
+    '## Pages',
+    ...PAGES.map((p) => `- [${p.h1 ?? p.title}](${pageUrl(siteUrl, p.path)}): ${p.description}`),
+    '',
+    '## Services',
+    ...SERVICE_TEXT.map((s) => `- ${s.title}: ${s.short}`),
+    '',
+    '## FAQ',
+    ...FAQS.flatMap((f) => [`### ${f.q}`, f.a, '']),
+  ];
+  return lines.join('\n');
 }

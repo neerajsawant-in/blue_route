@@ -5,8 +5,8 @@ import { Btn, TLink } from '../components/TLink';
 import { Icon } from '../components/Icon';
 import { Globe } from '../components/Globe';
 import { TruckSide } from '../components/Truck';
-import { Cta } from '../components/Sections';
-import { FEATURES, MARQUEE, SERVICES, SHIP_POINTS, STATS, TESTIMONIALS } from '../data/content';
+import { Cta, Faq } from '../components/Sections';
+import { COMPANY, FEATURES, MARQUEE, SERVICES, SHIP_POINTS, STATS, TESTIMONIALS } from '../data/content';
 import { usePageMotion } from '../hooks/usePageMotion';
 import { plane, road, ship, truckScene } from '../animations/scenes';
 import truckImg from '../assets/img/truck.jpg';
@@ -26,10 +26,10 @@ export default function Home() {
         <Globe />
         <div className="hero__grain" />
         <div className="container hero__content">
-          <div className="label hero__kicker" data-fade="">Beyond Logistics · India &amp; global</div>
-          <Split as="h1" className="h-display hero__title">Delivering <span className="accent">excellence</span> across every route</Split>
-          <p className="hero__sub" data-fade=".1">Freight forwarding, transport, warehousing and supply chain under one accountable team. <strong>Reliable | Efficient | Safe | On-time.</strong></p>
-          <div className="hero__ctas" data-fade=".2"><Btn solid to="/contact">Talk with us</Btn><Btn to="/services">Our services</Btn></div>
+          <div className="label hero__kicker" data-fade="">Truck transport &amp; logistics · Navi Mumbai</div>
+          <Split as="h1" className="h-display hero__title">Truck <span className="accent">logistics</span> across every route</Split>
+          <p className="hero__sub" data-fade=".1">Blueroute Logistics moves your cargo by truck across India — FTL, PTL and milk runs — with freight forwarding, customs clearance and warehousing under one accountable team. <strong>Reliable | Efficient | Safe | On-time.</strong></p>
+          <div className="hero__ctas" data-fade=".2"><Btn solid to="/enquiry">Get a free quote</Btn><Btn href={`tel:${COMPANY.phones[0].tel}`}>Call {COMPANY.phones[0].short}</Btn></div>
         </div>
         <div className="hero__badges" data-fade=".3"><span>HQ <b>Navi Mumbai, IN</b></span><span><b>19.02° N · 73.04° E</b></span><span>Mon–Sat <b>9:00–18:30</b></span></div>
         <div className="scroll-hint" aria-hidden="true" />
@@ -48,7 +48,7 @@ export default function Home() {
         <div className="container">
           <div className="intro">
             <div>
-              <div className="intro__img img-reveal"><img src={truckImg} alt="Blueroute Logistics branded truck outside a warehouse" loading="lazy" decoding="async" /></div>
+              <div className="intro__img img-reveal"><img src={truckImg} alt="Blueroute Logistics truck outside a warehouse in Navi Mumbai" loading="lazy" decoding="async" /></div>
               <Split className="h-xl"><span className="muted-word">We move freight.</span><br />We own the outcome.</Split>
             </div>
             <div className="intro__copy" style={{ paddingTop: 12 }}>
@@ -184,6 +184,7 @@ export default function Home() {
         </div>
       </section>
 
+      <Faq />
       <Cta />
     </div>
   );

@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { Preloader } from './Preloader';
+import { QuickActions } from './QuickActions';
 import { scrollTo } from '../lib/motion';
 
 export function Layout() {
@@ -21,6 +22,7 @@ export function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <QuickActions />
     </>
   );
 }

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-IN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -10,6 +10,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Saira:wght@500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
     <!--seo-->
+    <style>
+      /* Readable page summary shown until the app starts (and to crawlers that don't run JavaScript). */
+      .prerender { min-height: 100vh; background: #040817; color: rgba(255,255,255,.78); font: 15px/1.6 Inter, system-ui, sans-serif; padding: 48px max(24px, calc(50vw - 560px)); }
+      .prerender a { color: #7ccff2; margin-right: 14px; }
+      .prerender h1 { color: #fff; font: 700 clamp(32px, 5vw, 56px)/1.05 Saira, system-ui, sans-serif; text-transform: uppercase; margin: 40px 0 16px; }
+      .prerender h2, .prerender h3 { color: #fff; font-family: Saira, system-ui, sans-serif; margin: 28px 0 6px; }
+      .prerender ul { padding-left: 18px; }
+    </style>
   </head>
   <body>
     <div id="root"></div>
