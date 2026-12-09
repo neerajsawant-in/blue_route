@@ -40,8 +40,6 @@ export function truckScene(root: HTMLElement): void {
       }, 0)
       .fromTo(big, { x: () => window.innerWidth * 0.1 }, { x: () => -(big.scrollWidth - window.innerWidth * 0.9), ease: 'none', duration: 1 }, 0)
       .from(copy, { y: 50, autoAlpha: 0, stagger: 0.04, duration: 0.25, ease: 'power2.out' }, 0.15);
-
-    gsap.to(truck.photo, { y: -1, duration: 0.16, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   });
 }
 

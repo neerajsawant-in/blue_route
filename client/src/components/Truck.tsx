@@ -4,6 +4,7 @@ import wheel1 from '../assets/img/truck-wheel-1.webp';
 import wheel2 from '../assets/img/truck-wheel-2.webp';
 import wheel3 from '../assets/img/truck-wheel-3.webp';
 import wheel4 from '../assets/img/truck-wheel-4.webp';
+import logo from '../assets/img/logo.png';
 
 /**
  * Photographic side view of the tractor-trailer. Each wheel's rim is a
@@ -24,11 +25,24 @@ const WHEELS = [
   { src: wheel4, cx: 1737, cy: 382 },
 ];
 const pct = (v: number, of: number): string => `${(v / of) * 100}%`;
+/** Company logo printed on the side of the container (source pixels; container spans x 25–1495, y 5–295). */
+const DECAL = { cx: 760, cy: 150, h: 236 };
 
 export function TruckSide() {
   return (
     <div className="truck-photo" style={{ aspectRatio: `${PHOTO_W} / ${PHOTO_H}` }} aria-hidden="true">
       <img className="truck-photo__body" src={truckSide} alt="" draggable={false} decoding="async" />
+      <img
+        className="truck-photo__decal"
+        src={logo}
+        alt=""
+        draggable={false}
+        style={{
+          left: pct(DECAL.cx - DECAL.h / 2, PHOTO_W),
+          top: pct(DECAL.cy - DECAL.h / 2, PHOTO_H),
+          width: pct(DECAL.h, PHOTO_W),
+        }}
+      />
       {WHEELS.map((w) => (
         <img
           key={w.cx}

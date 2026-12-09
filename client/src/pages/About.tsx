@@ -7,7 +7,7 @@ import { Cta, Faq, PageHero } from '../components/Sections';
 import { STRENGTHS, TEAM } from '../data/content';
 import { usePageMotion } from '../hooks/usePageMotion';
 import { routeHero } from '../animations/scenes';
-import truckForestImg from '../assets/img/truck-forest.jpg';
+import truckBridgeImg from '../assets/img/truck-bridge.jpg';
 import trainImg from '../assets/img/train.jpg';
 
 const onDarkText = { color: 'rgba(255,255,255,.66)' };
@@ -35,7 +35,7 @@ export default function About() {
             <p data-fade="">We provide end-to-end logistics services supported by a strong network, modern infrastructure and a team of dedicated logistics professionals. From transportation and freight management to warehousing, distribution and supply chain coordination, we deliver customised solutions designed for businesses across different industries.</p>
             <p data-fade="">Our commitment to quality, safety, transparency and timely delivery helps businesses maintain smooth and uninterrupted supply chain operations.</p>
           </div>
-          <div className="img-reveal" data-parallax=""><img src={truckForestImg} alt="Blueroute container truck on a forest highway" /><span className="img-tag">On the road · Pan-India</span></div>
+          <div className="img-reveal" data-parallax=""><img src={truckBridgeImg} alt="Truck crossing a bridge at sunset" style={{ objectPosition: '68% 50%' }} /><span className="img-tag">On the road · Pan-India</span></div>
         </div>
       </section>
 

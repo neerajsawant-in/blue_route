@@ -56,13 +56,6 @@ export const PAGES: readonly PageMeta[] = [
     priority: 0.9,
   },
   {
-    path: '/gallery',
-    title: 'Gallery: Fleet, Warehouses & Freight | Blueroute Logistics',
-    description: 'Photos of the Blueroute Logistics fleet, warehouse facilities and freight on the move across road, rail, sea and air.',
-    changefreq: 'monthly',
-    priority: 0.5,
-  },
-  {
     path: '/contact',
     title: 'Contact Blueroute Logistics | CBD Belapur, Navi Mumbai',
     description: `Call ${COMPANY.phones[0].label}, email ${COMPANY.email} or book an appointment with Blueroute Logistics at ${COMPANY.shortAddress}.`,

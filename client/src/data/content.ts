@@ -1,14 +1,14 @@
 import type { IconName } from '../components/Icon';
 import type { CSSProperties } from 'react';
 import truckImg from '../assets/img/truck.jpg';
-import truckForestImg from '../assets/img/truck-forest.jpg';
+import truckBridgeImg from '../assets/img/truck-bridge.jpg';
 import trainImg from '../assets/img/train.jpg';
 import cargoPlaneImg from '../assets/img/cargo-plane.jpg';
 import shipImg from '../assets/img/ship.webp';
-import warehouseImg from '../assets/img/warehouse.png';
-import supplyChainImg from '../assets/img/supply-chain.png';
-import ecommerceImg from '../assets/img/ecommerce.png';
-import valueAddedImg from '../assets/img/value-added.png';
+import svcWarehousingImg from '../assets/img/svc-warehousing.jpg';
+import svcSupplyChainImg from '../assets/img/svc-supply-chain.jpg';
+import svcValueAddedImg from '../assets/img/svc-value-added.jpg';
+import svcEcommerceImg from '../assets/img/svc-ecommerce.jpg';
 
 export { COMPANY } from './company';
 
@@ -17,7 +17,6 @@ export const NAV = [
   { to: '/about', label: 'About' },
   { to: '/services', label: 'Services' },
   { to: '/enquiry', label: 'Import / Export' },
-  { to: '/gallery', label: 'Gallery' },
   { to: '/contact', label: 'Contact' },
 ] as const;
 
@@ -45,31 +44,35 @@ export const SERVICES: Service[] = [
     short: 'Time-bound express delivery across India ensuring speed and reliability for your urgent shipments.',
     long: 'Fast transit, efficient route planning, shipment tracking and dependable last-mile delivery — so time-sensitive consignments meet critical deadlines and move smoothly from origin to destination.',
     tags: ['Time-bound', 'Pan-India', 'Last mile', 'Tracking'],
-    image: { src: truckForestImg, alt: 'Blueroute truck on the highway' },
+    image: { src: truckBridgeImg, alt: 'Truck crossing a bridge at sunset' },
   },
   {
     id: 'warehousing', num: '03', title: 'Warehousing & Storage', icon: 'warehouse',
     short: 'Safe, secure and well-managed warehousing facilities with inventory management and order fulfilment.',
     long: 'Organised stock handling, efficient inventory control, secure storage, timely order processing and smooth distribution — helping you optimise your supply chain and keep products consistently available.',
     tags: ['Inventory', 'Fulfilment', 'Secure storage', 'Distribution'],
+    image: { src: svcWarehousingImg, alt: 'Trailers and containers lined up at warehouse loading docks' },
   },
   {
     id: 'supply-chain', num: '04', title: 'Supply Chain Solutions', icon: 'link',
     short: 'End-to-end supply chain management designed to optimise operations and reduce costs.',
     long: 'We connect procurement, transportation, warehousing, inventory and distribution, giving you better coordination and visibility while minimising disruptions and keeping goods moving reliably.',
     tags: ['End-to-end', 'Visibility', 'Cost control', 'Coordination'],
+    image: { src: svcSupplyChainImg, alt: 'Global supply chain map linking truck, rail, air and sea freight' },
   },
   {
     id: 'value-added', num: '05', title: 'Value Added Services', icon: 'box',
     short: 'Packaging, labelling, kitting, customisation and other value-added services for diverse business needs.',
     long: 'Product preparation, order processing and shipment readiness handled by one team — improving operational efficiency, maintaining quality standards and delivering a seamless customer experience.',
     tags: ['Packaging', 'Labelling', 'Kitting', 'Customisation'],
+    image: { src: svcValueAddedImg, alt: 'Hand turning a dial labelled value up to max' },
   },
   {
     id: 'ecommerce', num: '06', title: 'E-commerce Logistics', icon: 'cart',
     short: 'Specialised solutions for e-commerce businesses with fast and reliable delivery across India.',
     long: 'From inventory to doorstep: fast order processing, flexible delivery options and reliable reverse logistics built around the pace of online retail.',
     tags: ['D2C', 'Order processing', 'Returns', 'Pan-India'],
+    image: { src: svcEcommerceImg, alt: 'Warehouse manager tracking orders on a tablet dashboard' },
   },
 ];
 
@@ -139,21 +142,6 @@ export const MODES = [
   { img: trainImg, alt: 'Rail freight', label: 'Long-haul container rail', title: 'Rail' },
   { img: cargoPlaneImg, alt: 'Air freight', label: 'Time-critical air cargo', title: 'Air' },
   { img: shipImg, alt: 'Sea freight', label: 'FCL & LCL ocean freight', title: 'Sea' },
-];
-
-export const GALLERY_FILTERS = ['all', 'road', 'rail', 'air', 'sea', 'warehousing'] as const;
-export type GalleryFilter = (typeof GALLERY_FILTERS)[number];
-
-export const GALLERY: Array<{ src: string; caption: string; cats: GalleryFilter[] }> = [
-  { src: truckImg, caption: 'Fleet at the distribution centre', cats: ['road', 'warehousing'] },
-  { src: trainImg, caption: 'Container rail', cats: ['rail'] },
-  { src: truckForestImg, caption: 'Highway linehaul', cats: ['road'] },
-  { src: cargoPlaneImg, caption: 'Air cargo loading', cats: ['air'] },
-  { src: warehouseImg, caption: 'Warehousing & storage', cats: ['warehousing'] },
-  { src: shipImg, caption: 'Ocean freight', cats: ['sea'] },
-  { src: supplyChainImg, caption: 'Supply chain solutions', cats: ['warehousing'] },
-  { src: ecommerceImg, caption: 'E-commerce logistics', cats: ['road'] },
-  { src: valueAddedImg, caption: 'Value-added services', cats: ['warehousing'] },
 ];
 
 export const COUNTRIES = [

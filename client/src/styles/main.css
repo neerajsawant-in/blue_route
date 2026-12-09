@@ -159,12 +159,13 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 @media (max-width: 560px) { .header { top: 0; } }
 .header.is-scrolled { top: 0; background: rgba(4,8,23,.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-color: var(--line-dark); }
-.header.is-hidden { transform: translateY(-110%); }
-.header .container { display: flex; align-items: center; justify-content: space-between; height: 84px; gap: 24px; }
-.header.is-scrolled .container { height: 70px; }
+.header .container { display: flex; align-items: center; justify-content: space-between; height: 120px; gap: 24px; transition: height .4s; }
+.header.is-scrolled .container { height: 96px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 54px; height: 54px; object-fit: contain; background: #fff; border-radius: 12px; padding: 3px; transition: width .4s, height .4s; }
-.header.is-scrolled .brand img { width: 46px; height: 46px; }
+.header .brand img { width: 104px; height: 104px; border-radius: 16px; padding: 4px; }
+.header.is-scrolled .brand img { width: 82px; height: 82px; }
+@media (max-width: 560px) { .header .container { height: 88px; } .header .brand img { width: 72px; height: 72px; } .header.is-scrolled .brand img { width: 64px; height: 64px; } }
 .brand__name { font-family: var(--font-heading); font-weight: 700; font-size: 20px; letter-spacing: .02em; line-height: 1; }
 .brand__name small { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; font-weight: 400; color: rgba(255,255,255,.6); margin-top: 5px; }
 
@@ -281,6 +282,7 @@ input, select, textarea { font: inherit; color: inherit; }
 /* photographic truck: body image + rim overlays that rotate in place */
 .truck-photo { position: relative; width: 100%; user-select: none; }
 .truck-photo__body { display: block; width: 100%; height: 100%; }
+.truck-photo__decal { position: absolute; height: auto; mix-blend-mode: multiply; pointer-events: none; }
 .truck-photo .wheel-spin { position: absolute; height: auto; transform-origin: 50% 50%; will-change: transform; }
 .truck-scene__road { position: relative; height: 54%; background: var(--ink); color: #fff; }
 .truck-scene__road::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(90deg, #1a2550 0 60px, transparent 60px 100px); opacity: .9; }
@@ -401,7 +403,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .footer__brand p { color: rgba(255,255,255,.6); max-width: 340px; margin: 22px 0 28px; font-size: 15px; }
 .footer__brand .brand img { width: 64px; height: 64px; }
 .footer__contact li { color: rgba(255,255,255,.75); font-size: 15px; }
-.footer__mega { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; font-size: 19.5vw; line-height: .78; letter-spacing: -.03em; white-space: nowrap; text-align: center;
+.footer__mega { font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; font-size: 17.5vw; line-height: .78; letter-spacing: -.03em; white-space: nowrap; text-align: center;
   background: linear-gradient(180deg, rgba(124,207,242,.9), rgba(31,99,214,.6) 50%, rgba(4,8,23,0) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: -3.5vw; user-select: none; }
 .footer__bar { border-top: 1px solid var(--line-dark); display: flex; justify-content: space-between; gap: 20px; padding: 22px 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.45); position: relative; z-index: 2; background: var(--ink); }
 @media (max-width: 1000px) { .footer__top { grid-template-columns: 1fr 1fr; } }
@@ -512,28 +514,6 @@ input, select, textarea { font: inherit; color: inherit; }
 .mode--intro { width: min(460px, 78vw); aspect-ratio: auto; display: flex; flex-direction: column; justify-content: center; }
 .mode--intro::after { display: none; }
 .mode--intro p { color: rgba(255,255,255,.6); margin-top: 22px; }
-
-/* ---------- GALLERY ---------- */
-.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 46px; }
-.filter { padding: 11px 18px; border-radius: 99px; border: 1px solid var(--line-light); font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; transition: background .4s, color .4s, border-color .4s; }
-.filter.is-active, .filter:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-.masonry { columns: 3 320px; column-gap: 18px; }
-.gitem { break-inside: avoid; margin-bottom: 18px; border-radius: var(--radius); overflow: hidden; position: relative; cursor: zoom-in; background: var(--paper-2); }
-.gitem img { width: 100%; height: auto; transition: transform 1s var(--ease); }
-.gitem:hover img { transform: scale(1.05); }
-.gitem figcaption { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; justify-content: space-between; align-items: center; color: #fff; z-index: 2; opacity: 0; transform: translateY(10px); transition: opacity .5s, transform .5s var(--ease); }
-.gitem::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 50%, rgba(4,8,23,.75)); opacity: 0; transition: opacity .5s; }
-.gitem:hover figcaption, .gitem:hover::after { opacity: 1; transform: none; }
-.gitem.is-hidden { display: none; }
-.lightbox { position: fixed; inset: 0; z-index: 9990; background: rgba(4,8,23,.94); display: grid; place-items: center; padding: 60px 20px; opacity: 0; pointer-events: none; transition: opacity .4s; }
-.lightbox.is-open { opacity: 1; pointer-events: auto; }
-.lightbox img { max-height: 82vh; width: auto; border-radius: 12px; }
-.lightbox__cap { color: #fff; margin-top: 16px; text-align: center; }
-.lightbox__btn { position: absolute; width: 52px; height: 52px; border-radius: 50%; border: 1px solid rgba(255,255,255,.25); color: #fff; display: grid; place-items: center; }
-.lightbox__btn:hover { background: var(--blue); border-color: var(--blue); }
-.lightbox__close { top: 24px; right: 24px; }
-.lightbox__prev { left: 24px; top: 50%; margin-top: -26px; }
-.lightbox__next { right: 24px; top: 50%; margin-top: -26px; }
 
 /* ---------- FORMS / CONTACT ---------- */
 .contact-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }

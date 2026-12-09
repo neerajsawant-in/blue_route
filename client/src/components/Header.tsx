@@ -11,17 +11,11 @@ export function Header() {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
 
-  // Solid background after 40px; hide when scrolling down, show when scrolling up.
+  // Solid background after 40px. The header stays visible the whole time.
   useEffect(() => {
-    let last = 0;
-    const update = (y: number): void => {
-      setScrolled(y > 40);
-      setHidden(y > last && y > 400);
-      last = y;
-    };
+    const update = (y: number): void => setScrolled(y > 40);
     if (lenis) return lenis.on('scroll', ({ scroll }: { scroll: number }) => update(scroll));
     const onScroll = (): void => update(window.scrollY);
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -56,11 +50,10 @@ export function Header() {
           </div>
         </div>
       </div>
-      <header className={['header', scrolled && 'is-scrolled', hidden && !open && 'is-hidden'].filter(Boolean).join(' ')}>
+      <header className={['header', scrolled && 'is-scrolled'].filter(Boolean).join(' ')}>
         <div className="container">
           <TLink className="brand" to="/" aria-label="Blueroute Logistics home">
             <img src={logo} alt="Blueroute Logistics logo" />
-            <span className="brand__name">BLUEROUTE<small>Beyond Logistics</small></span>
           </TLink>
           <nav className="nav" aria-label="Main">
             {NAV.map((n) => (
