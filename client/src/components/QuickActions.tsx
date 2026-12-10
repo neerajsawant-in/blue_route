@@ -7,14 +7,15 @@ import { TLink } from './TLink';
 
 /**
  * Always-reachable call and quote buttons (conversion). Appear once the visitor scrolls past the
- * first screen: a floating pair on desktop, a full-width bar on phones.
+ * first screen and step aside at the very bottom: a floating pair on desktop, a full-width bar on phones.
  */
 export function QuickActions() {
   const { pathname } = useLocation();
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const update = (y: number): void => setShown(y > 420);
+    // Hidden on the first screen and again at the very bottom, where they would cover the footer bar.
+    const update = (y: number): void => setShown(y > 420 && y + window.innerHeight < document.documentElement.scrollHeight - 90);
     update(window.scrollY);
     if (lenis) return lenis.on('scroll', ({ scroll }: { scroll: number }) => update(scroll));
     const onScroll = (): void => update(window.scrollY);
