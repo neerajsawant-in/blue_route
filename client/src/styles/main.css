@@ -86,9 +86,6 @@ input, select, textarea { font: inherit; color: inherit; }
   text-transform: uppercase;
   display: inline-flex; align-items: center; gap: 10px;
 }
-.label::before { content: ""; width: 7px; height: 7px; background: var(--blue); border-radius: 50%; box-shadow: 0 0 0 4px rgba(31,99,214,.18); }
-.on-dark .label::before { background: var(--cyan); box-shadow: 0 0 0 4px rgba(124,207,242,.16); }
-.label--plain::before { display: none; }
 
 .lead { font-size: clamp(1.05rem, 1.35vw, 1.35rem); line-height: 1.45; }
 .body-sm { font-size: 14px; line-height: 1.6; color: var(--muted); }
