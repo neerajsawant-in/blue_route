@@ -159,13 +159,14 @@ input, select, textarea { font: inherit; color: inherit; }
 }
 @media (max-width: 560px) { .header { top: 0; } }
 .header.is-scrolled { top: 0; background: rgba(4,8,23,.72); backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4); border-color: var(--line-dark); }
-.header .container { display: flex; align-items: center; justify-content: space-between; height: 120px; gap: 24px; transition: height .4s; }
-.header.is-scrolled .container { height: 96px; }
+.header .container { display: flex; align-items: center; justify-content: space-between; height: 172px; gap: 24px; transition: height .4s; }
+.header.is-scrolled .container { height: 128px; }
 .brand { display: flex; align-items: center; gap: 12px; }
 .brand img { width: 54px; height: 54px; object-fit: contain; background: #fff; border-radius: 12px; padding: 3px; transition: width .4s, height .4s; }
-.header .brand img { width: 104px; height: 104px; border-radius: 16px; padding: 4px; }
-.header.is-scrolled .brand img { width: 82px; height: 82px; }
-@media (max-width: 560px) { .header .container { height: 88px; } .header .brand img { width: 72px; height: 72px; } .header.is-scrolled .brand img { width: 64px; height: 64px; } }
+.header .brand img { width: 150px; height: 150px; border-radius: 20px; padding: 5px; }
+.header.is-scrolled .brand img { width: 112px; height: 112px; }
+@media (max-width: 900px) { .header .container { height: 132px; } .header .brand img { width: 112px; height: 112px; } .header.is-scrolled .container { height: 108px; } .header.is-scrolled .brand img { width: 92px; height: 92px; } }
+@media (max-width: 560px) { .header .container { height: 112px; } .header .brand img { width: 96px; height: 96px; border-radius: 16px; } .header.is-scrolled .container { height: 96px; } .header.is-scrolled .brand img { width: 80px; height: 80px; } }
 .brand__name { font-family: var(--font-heading); font-weight: 700; font-size: 20px; letter-spacing: .02em; line-height: 1; }
 .brand__name small { display: block; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: .16em; font-weight: 400; color: rgba(255,255,255,.6); margin-top: 5px; }
 
@@ -207,7 +208,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .hero__grain { position: absolute; inset: 0; z-index: 2; pointer-events: none; background:
   radial-gradient(60% 50% at 80% 30%, rgba(31,99,214,.16), transparent 70%),
   linear-gradient(90deg, rgba(4,8,23,.9) 0%, rgba(4,8,23,.25) 55%, transparent 100%); }
-.hero__content { position: relative; z-index: 3; padding-top: 160px; padding-bottom: 120px; }
+.hero__content { position: relative; z-index: 3; padding-top: 230px; padding-bottom: 120px; }
 .hero__kicker { margin-bottom: 26px; }
 .hero__title { max-width: 14ch; font-size: clamp(3rem, 7.2vw, 8.2rem); }
 .hero__title .row { display: block; }
@@ -216,7 +217,7 @@ input, select, textarea { font: inherit; color: inherit; }
 .hero__ctas { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
 .hero__badges { position: absolute; right: var(--pad); bottom: 120px; z-index: 3; display: grid; gap: 10px; text-align: right; font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); }
 .hero__badges b { color: #fff; font-weight: 400; }
-@media (max-width: 900px) { .hero__badges { display: none; } .hero__content { padding-bottom: 130px; } }
+@media (max-width: 900px) { .hero__badges { display: none; } .hero__content { padding-top: 180px; padding-bottom: 130px; } }
 
 .ticker {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; border-top: 1px solid var(--line-dark);
@@ -412,7 +413,7 @@ input, select, textarea { font: inherit; color: inherit; }
 @media (max-width: 600px) { .footer__top { grid-template-columns: 1fr; } .footer__bar { flex-direction: column; } }
 
 /* ---------- INNER PAGE HERO ---------- */
-.phero { position: relative; background: var(--ink); color: #fff; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 190px 0 90px; }
+.phero { position: relative; background: var(--ink); color: #fff; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: 240px 0 90px; }
 .phero__bg { position: absolute; inset: 0; z-index: 0; }
 .phero__bg::after { content: ""; position: absolute; inset: 0; background:
   radial-gradient(80% 70% at 85% 110%, rgba(31,99,214,.65), transparent 60%),
