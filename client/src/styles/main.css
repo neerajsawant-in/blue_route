@@ -180,7 +180,6 @@ input, select, textarea { font: inherit; color: inherit; }
 .nav a .t { display: inline-block; position: relative; transition: transform .45s var(--ease); }
 .nav a .t::after { content: attr(data-t); position: absolute; left: 0; top: 100%; color: var(--cyan); }
 .nav a:hover .t { transform: translateY(-100%); }
-.nav a.is-active::before { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--cyan); }
 .header__cta { display: flex; gap: 10px; align-items: center; }
 .burger { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.3); position: relative; }
 .burger span { position: absolute; left: 14px; right: 14px; height: 1.5px; background: #fff; transition: transform .4s var(--ease), top .4s var(--ease); }
