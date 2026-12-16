@@ -80,9 +80,10 @@ input, select, textarea { font: inherit; color: inherit; }
 .on-dark .accent { color: var(--cyan); }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: .14em;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: .08em;
   text-transform: uppercase;
   display: inline-flex; align-items: center; gap: 10px;
 }
