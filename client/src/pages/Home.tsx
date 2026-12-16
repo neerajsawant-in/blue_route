@@ -26,7 +26,7 @@ export default function Home() {
         <Globe />
         <div className="hero__grain" />
         <div className="container hero__content">
-          <div className="label hero__kicker" data-fade="">Truck transport &amp; logistics · Navi Mumbai</div>
+          <p className="hero__kicker" data-fade="">Truck transport &amp; logistics · Navi Mumbai</p>
           <Split as="h1" className="h-display hero__title">Truck <span className="accent">logistics</span> across every route</Split>
           <p className="hero__sub" data-fade=".1">Blueroute Logistics moves your cargo by truck across India — FTL, PTL and milk runs — with freight forwarding, customs clearance and warehousing under one accountable team. <strong>Reliable | Efficient | Safe | On-time.</strong></p>
           <div className="hero__ctas" data-fade=".2"><Btn solid to="/enquiry">Get a free quote</Btn><Btn href={`tel:${COMPANY.phones[0].tel}`}>Call {COMPANY.phones[0].short}</Btn></div>

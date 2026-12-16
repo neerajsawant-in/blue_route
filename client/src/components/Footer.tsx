@@ -40,7 +40,6 @@ export function Footer() {
       <div className="footer__bar">
         <div className="container" style={{ display: 'flex', justifyContent: 'space-between', gap: 20, flexWrap: 'wrap' }}>
           <span>© {new Date().getFullYear()} {COMPANY.name}</span>
-          <span>Developed by <a className="footer__credit" href="https://www.sysmacsolutions.com/" target="_blank" rel="noopener">Sysmac IT Solutions</a></span>
           <span>Beyond Logistics</span>
         </div>
       </div>
