@@ -14,7 +14,6 @@ const [phoneA, phoneB] = COMPANY.phones;
 const CARDS: Array<{ icon: IconName; label: string; body: React.ReactNode }> = [
   { icon: 'phone', label: 'Help line', body: <><a href={`tel:${phoneB.tel}`}>{phoneB.short}</a> · <a href={`tel:${phoneA.tel}`}>{phoneA.short}</a></> },
   { icon: 'mail', label: 'Email', body: <a href={`mailto:${COMPANY.enquiryEmail}`}>{COMPANY.enquiryEmail}</a> },
-  { icon: 'clock', label: 'Working hours', body: COMPANY.hours },
   { icon: 'pin', label: 'Corporate office', body: <a href={COMPANY.mapsUrl} target="_blank" rel="noopener">CBD Belapur, Navi Mumbai ↗</a> },
 ];
 
@@ -46,7 +45,7 @@ export default function Contact() {
           <div className="sticky">
             <div className="label">Book an appointment</div>
             <Split className="h-lg" style={{ marginTop: 22 }}>Tell us about <span className="muted-word">your enquiry</span></Split>
-            <p>Use the form to tell us about your enquiry and we’ll call you back to schedule an appointment. Our general response time is within one business day.</p>
+            <p>Use the form to tell us about your enquiry and we’ll call you back to schedule an appointment.</p>
           </div>
           <div><ContactForm /></div>
         </div>

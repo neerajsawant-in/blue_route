@@ -12,6 +12,7 @@ import { plane, road, ship, truckScene } from '../animations/scenes';
 import truckImg from '../assets/img/truck.jpg';
 import shipImg from '../assets/img/ship.webp';
 import planeTop from '../assets/img/plane-photo-top.webp';
+import logo from '../assets/img/logo.png';
 import truckTopImg from '../assets/img/truck-top.webp';
 
 export default function Home() {
@@ -162,7 +163,7 @@ export default function Home() {
             <div className="plane__cloud" style={{ top: '6%' }} />
             <div className="plane">
               <div className="plane__shadow"><img src={planeTop} alt="" /></div>
-              <div className="plane__main"><img src={planeTop} alt="" /></div>
+              <div className="plane__main"><img src={planeTop} alt="" /><img className="plane__logo" src={logo} alt="" /></div>
             </div>
             <div className="plane__cloud" style={{ top: '60%' }} />
           </div>

@@ -39,7 +39,7 @@ export function ServiceChecks({ label, selected, onToggle }: { label: string; se
   );
 }
 
-export function SubmitRow({ note, sending, error, children }: { note: string; sending: boolean; error?: string; children: ReactNode }) {
+export function SubmitRow({ note, sending, error, children }: { note?: string; sending: boolean; error?: string; children: ReactNode }) {
   return (
     <div className="full form__foot">
       <span className="form__note" role={error ? 'alert' : undefined} style={error ? { color: '#e0433a' } : undefined}>{error ?? note}</span>

@@ -24,7 +24,7 @@ export function ContactForm() {
       <Field label="Country" name="country" required error={errors.country}><input type="text" list="countries" autoComplete="country-name" {...bind('country')} /></Field>
       <Field label="Website" name="website" error={errors.website}><input type="url" {...bind('website')} /></Field>
       <Field label="Message" name="message" required full error={errors.message}><textarea {...bind('message')} /></Field>
-      <SubmitRow note="We respond within one business day." sending={status.state === 'sending'} error={status.state === 'error' ? status.message : undefined}>Send request</SubmitRow>
+      <SubmitRow sending={status.state === 'sending'} error={status.state === 'error' ? status.message : undefined}>Send request</SubmitRow>
       <datalist id="countries">{COUNTRIES.map((c) => <option key={c} value={c} />)}</datalist>
     </form>
   );
