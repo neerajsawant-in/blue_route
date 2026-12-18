@@ -32,7 +32,7 @@ export default function Home() {
           <p className="hero__sub" data-fade=".1">Blueroute Logistics moves your cargo by truck across India — FTL, PTL and milk runs — with freight forwarding, customs clearance and warehousing under one accountable team. <strong>Reliable | Efficient | Safe | On-time.</strong></p>
           <div className="hero__ctas" data-fade=".2"><Btn solid to="/enquiry">Get a free quote</Btn><Btn href={`tel:${COMPANY.phones[0].tel}`}>Call {COMPANY.phones[0].short}</Btn></div>
         </div>
-        <div className="hero__badges" data-fade=".3"><span>HQ <b>Navi Mumbai, IN</b></span><span><b>19.02° N · 73.04° E</b></span><span>Mon–Sat <b>9:00–18:30</b></span></div>
+        <div className="hero__badges" data-fade=".3"><span>HQ <b>Navi Mumbai, IN</b></span><span><b>19.02° N · 73.04° E</b></span></div>
         <div className="scroll-hint" aria-hidden="true" />
         <div className="ticker">
           <div className="ticker__label">Services</div>

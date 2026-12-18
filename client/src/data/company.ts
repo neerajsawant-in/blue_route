@@ -10,5 +10,4 @@ export const COMPANY = {
     { label: '+91 98922 72769', short: '98922 72769', tel: '+919892272769' },
     { label: '+91 98928 55033', short: '98928 55033', tel: '+919892855033' },
   ],
-  hours: 'Mon–Sat · 9:00 am – 6:30 pm',
 } as const;

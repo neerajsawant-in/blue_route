@@ -40,8 +40,4 @@ export const FAQS = [
     q: 'Can you manage large, specialised or complex cargo?',
     a: 'Yes. We plan shipments with specific handling needs, including large, heavy or operationally complex cargo, around the requirements of each load.',
   },
-  {
-    q: 'What are your working hours?',
-    a: 'Our Navi Mumbai office is open Monday to Saturday, 9:00 am to 6:30 pm. You can send an enquiry through the website at any time.',
-  },
 ] as const;

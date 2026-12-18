@@ -77,7 +77,7 @@ export const PAGES: readonly PageMeta[] = [
   {
     path: '/contact',
     title: 'Contact Blueroute Logistics | CBD Belapur, Navi Mumbai',
-    description: `Call ${PHONE}, email ${COMPANY.email} or visit Blueroute Logistics at ${COMPANY.shortAddress}. Open Monday to Saturday, 9:00 am to 6:30 pm.`,
+    description: `Call ${PHONE}, email ${COMPANY.email} or visit Blueroute Logistics at ${COMPANY.shortAddress}.`,
     h1: 'Get in touch',
     crumb: 'Contact',
     changefreq: 'yearly',
@@ -128,14 +128,6 @@ export function organizationJsonLd(siteUrl: string): Record<string, unknown> {
     address: ADDRESS,
     geo: { '@type': 'GeoCoordinates', latitude: 19.02, longitude: 73.04 },
     hasMap: COMPANY.mapsUrl,
-    openingHoursSpecification: [
-      {
-        '@type': 'OpeningHoursSpecification',
-        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-        opens: '09:00',
-        closes: '18:30',
-      },
-    ],
     areaServed: [
       { '@type': 'City', name: 'Navi Mumbai' },
       { '@type': 'City', name: 'Mumbai' },
@@ -270,7 +262,7 @@ export function crawlerBody(siteUrl: string, page: PageMeta): string {
     page.path === '/contact' || page.noindex ? '' : `<section><h2>Our logistics services</h2><ul>${services}</ul></section>`,
     faq,
     `</main>`,
-    `<footer><p><strong>${esc(COMPANY.name)}</strong><br />${esc(COMPANY.address)}<br />${phones} · <a href="mailto:${COMPANY.email}">${COMPANY.email}</a><br />${esc(COMPANY.hours)}</p></footer>`,
+    `<footer><p><strong>${esc(COMPANY.name)}</strong><br />${esc(COMPANY.address)}<br />${phones} · <a href="mailto:${COMPANY.email}">${COMPANY.email}</a></p></footer>`,
     `</div>`,
   ].join('');
 }
@@ -285,7 +277,6 @@ export function llmsTxt(siteUrl: string): string {
     `- Address: ${COMPANY.address}`,
     `- Phone: ${COMPANY.phones.map((p) => p.label).join(', ')}`,
     `- Email: ${COMPANY.email}`,
-    `- Hours: ${COMPANY.hours}`,
     `- Get a quote: ${pageUrl(siteUrl, '/enquiry')}`,
     '',
     '## Pages',
