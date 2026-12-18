@@ -67,7 +67,7 @@ export const PAGES: readonly PageMeta[] = [
     path: '/enquiry',
     title: 'Get a Truck Transport & Freight Quote | Blueroute Logistics',
     description:
-      'Get a quote for truck transport, sea or air freight with customs clearance and door delivery. Quotes usually within one business day.',
+      'Get a quote for truck transport, sea or air freight with customs clearance and door delivery.',
     h1: 'Get your freight quote',
     crumb: 'Get a quote',
     faq: true,

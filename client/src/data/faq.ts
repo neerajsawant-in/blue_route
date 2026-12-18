@@ -18,7 +18,7 @@ export const FAQS = [
   },
   {
     q: 'How can I get a truck transport or logistics quote?',
-    a: 'Fill in the enquiry form on our website or call +91 98922 72769 with your pickup location, destination, cargo type, weight or dimensions and preferred date. We usually reply with a quote within one business day.',
+    a: 'Fill in the enquiry form on our website or call +91 98922 72769 with your pickup location, destination, cargo type, weight or dimensions and preferred date. Our team will get back to you with a quote.',
   },
   {
     q: 'How is the cost of a shipment determined?',

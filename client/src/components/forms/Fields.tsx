@@ -58,7 +58,7 @@ export function FormSuccess({ result }: { result: ApiSuccess }) {
     <div className="form-success is-on" ref={ref} role="status">
       <div className="label">Request received · Ref {result.reference}</div>
       <h3 className="h-md">Thank you — we’ll be in touch.</h3>
-      <p style={{ color: 'rgba(255,255,255,.7)' }}>Our team typically responds within one business day. Quote reference <b>{result.reference}</b> when you call {COMPANY.phones[0].label}.</p>
+      <p style={{ color: 'rgba(255,255,255,.7)' }}>Our team will get back to you soon. Quote reference <b>{result.reference}</b> when you call {COMPANY.phones[0].label}.</p>
     </div>
   );
 }

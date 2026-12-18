@@ -32,7 +32,7 @@ export function EnquiryForm({ type }: { type: TradeType }) {
         <select {...bind('incoterms')}><option value="">Select…</option>{INCOTERMS.map((m) => <option key={m}>{m}</option>)}</select>
       </Field>
       <Field label="Message" name="message" required full error={errors.message}><textarea {...bind('message')} /></Field>
-      <SubmitRow note="Quotes usually within one business day." sending={status.state === 'sending'} error={status.state === 'error' ? status.message : undefined}>Request a quote</SubmitRow>
+      <SubmitRow sending={status.state === 'sending'} error={status.state === 'error' ? status.message : undefined}>Request a quote</SubmitRow>
     </form>
   );
 }
