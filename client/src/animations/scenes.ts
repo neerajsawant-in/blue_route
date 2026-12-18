@@ -61,8 +61,6 @@ export function road(root: HTMLElement): void {
   $$('.road', root).forEach((r) => {
     const lanes = $('.road__lanes', r);
     if (lanes) gsap.to(lanes, { backgroundPosition: '50% -2400px', ease: 'none', scrollTrigger: { trigger: r, start: 'top bottom', end: 'bottom top', scrub: true } });
-    const truck = $('.road__truck img', r);
-    if (truck) gsap.to(truck, { x: 6, rotation: 0.6, duration: 1.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
   });
   $$('.feature', root).forEach((f) => gsap.from(f, { y: 70, autoAlpha: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: f, start: 'top 85%' } }));
 }
