@@ -364,8 +364,9 @@ input, select, textarea { font: inherit; color: inherit; }
 .plane { position: absolute; top: 50%; left: 0; width: min(1000px, 100vw); aspect-ratio: 1; margin-top: calc(min(1000px, 100vw) / -2); will-change: transform; }
 .plane__main, .plane__shadow { position: absolute; inset: 0; will-change: transform; }
 .plane__main img, .plane__shadow img { width: 100%; height: 100%; object-fit: contain; }
-/* Blueroute logo painted on the fuselage (image is 1000×1000, body runs y 454–545 between x 660–850) */
-.plane__main img.plane__logo { position: absolute; left: 71.2%; top: 46.1%; width: 7.8%; height: 7.8%; mix-blend-mode: multiply; opacity: .92; }
+/* Blueroute logo printed on the fuselage at the plane's centre (image is 1000×1000; body runs y ≈452–545).
+   multiply lets the paint, panel lines and shading of the body show through, so it reads as livery, not a sticker. */
+.plane__main img.plane__logo { position: absolute; left: 46%; top: 45.9%; width: 8%; height: 8%; object-fit: contain; mix-blend-mode: multiply; opacity: .88; filter: saturate(.92) contrast(1.06); }
 .plane__shadow { filter: brightness(0) blur(14px); opacity: .32; }
 .plane__cloud { position: absolute; width: 46vw; height: 22vw; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(255,255,255,.6) 45%, transparent); filter: blur(10px); will-change: transform; opacity: .0; }
 /* testimonial cards: contained grid (padding-block only, so the container keeps its side gutters) */
