@@ -63,8 +63,10 @@ const fresnelVertex = /* glsl */ `
   varying vec3 vN; varying vec3 vV;
   void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); vN = normalize(normalMatrix*normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix*mv; }`;
 export function initGlobe(host: HTMLElement): () => void {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  // Antialiasing costs a lot on high-density screens, where it is barely visible anyway.
+  const renderer = new THREE.WebGLRenderer({ antialias: dpr < 1.5, alpha: true, powerPreference: 'default' });
+  renderer.setPixelRatio(dpr);
   host.append(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -203,7 +205,7 @@ export function initGlobe(host: HTMLElement): () => void {
     mouse.tx = e.clientX / window.innerWidth - 0.5;
     mouse.ty = e.clientY / window.innerHeight - 0.5;
   };
-  window.addEventListener('mousemove', onMove);
+  window.addEventListener('mousemove', onMove, { passive: true });
 
   let intro = reduceMotion ? 1 : 0.0001;
   let visible = true;
@@ -211,9 +213,14 @@ export function initGlobe(host: HTMLElement): () => void {
   io.observe(host);
   const clock = new THREE.Clock();
 
+  // Phones redraw at ~30 fps: the globe moves slowly, and it halves the battery and CPU cost.
+  const minFrameGap = isMobile() ? 1 / 31 : 0;
+  let lastFrame = -1;
   renderer.setAnimationLoop(() => {
-    if (!visible) return;
+    if (!visible || document.hidden) return;
     const t = clock.getElapsedTime();
+    if (minFrameGap && t - lastFrame < minFrameGap) return;
+    lastFrame = t;
     if (intro < 1) intro = Math.min(1, intro + 0.012);
     const ease = 1 - Math.pow(1 - intro, 3);
     const scrollP = Math.min(1, window.scrollY / window.innerHeight);

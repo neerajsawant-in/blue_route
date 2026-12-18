@@ -37,9 +37,9 @@ export function Preloader() {
             markReady();
           },
         })
-        .from('.preloader__logo', { scale: 0.6, autoAlpha: 0, duration: 0.8, ease: 'expo.out' })
+        .from('.preloader__logo', { scale: 0.6, autoAlpha: 0, duration: 0.5, ease: 'expo.out' })
         .to(state, {
-          p: 1, duration: 1.7, ease: 'power2.inOut',
+          p: 1, duration: 1.1, ease: 'power2.inOut',
           onUpdate: () => {
             if (count) count.textContent = String(Math.round(state.p * 100)).padStart(3, '0');
             path.style.strokeDashoffset = String(len * (1 - state.p));
@@ -48,7 +48,7 @@ export function Preloader() {
             plane.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${(Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI})`);
           },
         }, '-=.3')
-        .to(el, { yPercent: -100, duration: 1, ease: 'expo.inOut' }, '+=.15');
+        .to(el, { yPercent: -100, duration: 0.75, ease: 'expo.inOut' }, '+=.05');
     },
     { scope: root },
   );

@@ -40,7 +40,7 @@ export default function Services() {
                   <Btn solid to="/enquiry">Start your shipment</Btn>
                 </div>
                 {s.image ? (
-                  <div className="svc-row__media" data-parallax=""><img src={s.image.src} alt={s.image.alt} /></div>
+                  <div className="svc-row__media" data-parallax=""><img src={s.image.src} alt={s.image.alt} loading="lazy" decoding="async" /></div>
                 ) : (
                   <div className="svc-row__media svc-panel">
                     <div className="svc-panel__dots" />
@@ -63,7 +63,7 @@ export default function Services() {
               <p>Multimodal routes planned around your cargo, timeline and budget — and one team accountable for every leg.</p>
             </div>
             {MODES.map((m) => (
-              <div key={m.title} className="mode"><img src={m.img} alt={m.alt} /><div className="mode__meta"><div className="label">{m.label}</div><h3 className="h-lg">{m.title}</h3></div></div>
+              <div key={m.title} className="mode"><img src={m.img} alt={m.alt} loading="lazy" decoding="async" /><div className="mode__meta"><div className="label">{m.label}</div><h3 className="h-lg">{m.title}</h3></div></div>
             ))}
           </div>
         </div>

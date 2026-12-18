@@ -20,7 +20,7 @@ export function Footer() {
       <div className="container">
         <div className="footer__top">
           <div className="footer__brand">
-            <TLink className="brand" to="/"><img src={logo} alt="Blueroute Logistics" /><span className="brand__name">BLUEROUTE<small>Logistics India Pvt. Ltd.</small></span></TLink>
+            <TLink className="brand" to="/"><img src={logo} alt="Blueroute Logistics" loading="lazy" decoding="async" /><span className="brand__name">BLUEROUTE<small>Logistics India Pvt. Ltd.</small></span></TLink>
             <p>Truck transport and logistics company in Navi Mumbai — FTL &amp; PTL trucking across India, freight forwarding, customs clearance and warehousing. Reliable | Efficient | Safe | On-time.</p>
           </div>
           <div><h4>Company</h4><ul>{NAV.map((n) => <li key={n.to}><TLink to={n.to}>{n.label}</TLink></li>)}</ul></div>

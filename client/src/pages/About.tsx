@@ -41,7 +41,7 @@ export default function About() {
 
       <section className="section section--dark on-dark">
         <div className="container about-split">
-          <div className="img-reveal img-reveal--wide" data-parallax=""><img src={trainImg} alt="Blueroute branded container on a freight train" /><span className="img-tag">Multimodal · Rail</span></div>
+          <div className="img-reveal img-reveal--wide" data-parallax=""><img src={trainImg} alt="Blueroute branded container on a freight train" loading="lazy" decoding="async" /><span className="img-tag">Multimodal · Rail</span></div>
           <div>
             <div className="label">How we work</div>
             <Split className="h-lg" style={{ margin: '24px 0 30px' }}>Built on collaboration, <span className="muted-word">visibility &amp; accountability</span></Split>

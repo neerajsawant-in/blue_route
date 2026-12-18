@@ -61,7 +61,7 @@ export default function Contact() {
               <Btn solid href={COMPANY.mapsUrl}>Directions on Google</Btn>
             </div>
             <div className="map-block__map">
-              <img src={worldMap} alt="World map" />
+              <img src={worldMap} alt="World map" loading="lazy" decoding="async" />
               <svg className="map-lines" viewBox="0 0 713 350" preserveAspectRatio="none" aria-hidden="true">
                 {MAP_ROUTES.map((d) => <path key={d} d={d} />)}
               </svg>

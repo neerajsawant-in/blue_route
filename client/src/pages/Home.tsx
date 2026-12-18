@@ -127,7 +127,7 @@ export default function Home() {
               <div style={{ marginTop: 26 }}><Btn to="/about">About Blueroute</Btn></div>
             </div>
           </div>
-          <div className="road" aria-hidden="true"><div className="road__lanes" /><div className="road__truck"><img src={truckTopImg} alt="" draggable={false} /></div></div>
+          <div className="road" aria-hidden="true"><div className="road__lanes" /><div className="road__truck"><img src={truckTopImg} alt="" draggable={false} loading="lazy" decoding="async" /></div></div>
           <div className="road-scene__right">
             {FEATURES.map((f) => (
               <div key={f.title} className="feature"><div className="feature__icon"><Icon name={f.icon} /></div><h3 className="h-sm">{f.title}</h3><p>{f.text}</p></div>
@@ -138,7 +138,7 @@ export default function Home() {
 
       <section className="ship-scene on-dark">
         <div className="ship-scene__pin">
-          <div className="ship-scene__img"><img src={shipImg} alt="Container ship at sea, seen from above" width={1285} height={720} decoding="async" /></div>
+          <div className="ship-scene__img"><img src={shipImg} alt="Container ship at sea, seen from above" width={1285} height={720} loading="lazy" decoding="async" /></div>
           <div className="ship-scene__shade" />
           <div className="ship-scene__title"><h2 className="h-xl">Logistics that<br />works as hard<br />as you do.</h2></div>
           <div className="ship-scene__points">
@@ -162,8 +162,8 @@ export default function Home() {
           <div className="testi__sky" aria-hidden="true">
             <div className="plane__cloud" style={{ top: '6%' }} />
             <div className="plane">
-              <div className="plane__shadow"><img src={planeTop} alt="" /></div>
-              <div className="plane__main"><img src={planeTop} alt="" /><img className="plane__logo" src={logo} alt="" /></div>
+              <div className="plane__shadow"><img src={planeTop} alt="" loading="lazy" decoding="async" /></div>
+              <div className="plane__main"><img src={planeTop} alt="" loading="lazy" decoding="async" /><img className="plane__logo" src={logo} alt="" loading="lazy" decoding="async" /></div>
             </div>
             <div className="plane__cloud" style={{ top: '60%' }} />
           </div>
