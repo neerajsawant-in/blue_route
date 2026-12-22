@@ -74,7 +74,7 @@ export default function About() {
           </div>
           <div className="team" data-stagger="">
             {TEAM.map((m) => (
-              <div key={m.name} className="member"><div className="member__ph"><span>BR</span></div><div className="member__meta"><div><div className="h-sm">{m.name}</div><div className="body-sm">{m.role}</div></div></div></div>
+              <div key={m.name} className="member"><div className="member__ph"><img src={m.photo} alt={`${m.name}, ${m.role} at Blueroute Logistics`} loading="lazy" decoding="async" /></div><div className="member__meta"><div><div className="h-sm">{m.name}</div><div className="body-sm">{m.role}</div></div></div></div>
             ))}
           </div>
           <div style={{ marginTop: 40 }}><Btn to="/contact">Join our team</Btn></div>

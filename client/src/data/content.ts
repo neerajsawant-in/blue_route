@@ -10,6 +10,9 @@ import svcWarehousingImg from '../assets/img/svc-warehousing.jpg';
 import svcSupplyChainImg from '../assets/img/svc-supply-chain.jpg';
 import svcValueAddedImg from '../assets/img/svc-value-added.jpg';
 import svcEcommerceImg from '../assets/img/svc-ecommerce.jpg';
+import shadabImg from '../assets/img/shadab-shaikh.jpg';
+import vaibhavImg from '../assets/img/vaibhav-kamble.jpg';
+import firojImg from '../assets/img/firoj-sayyad.jpg';
 
 export { COMPANY } from './company';
 
@@ -77,11 +80,10 @@ export const STRENGTHS: Array<{ icon: IconName; title: string; text: string }> =
   { icon: 'chip', title: 'Technology driven', text: 'Real-time tracking, automated processes and seamless visibility.' },
 ];
 
-/** Placeholder team cards — replace with real names and roles. */
 export const TEAM = [
-  { name: 'Director 1', role: 'Founder & Managing Director' },
-  { name: 'Director 2', role: 'Managing Director' },
-  { name: 'Director 3', role: 'Managing Director' },
+  { name: 'Shadab Shaikh', role: 'Director', photo: shadabImg },
+  { name: 'Vaibhav Kamble', role: 'Director', photo: vaibhavImg },
+  { name: 'Firoj Sayyad', role: 'Director', photo: firojImg },
 ];
 
 export { FAQS } from './faq';
