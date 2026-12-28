@@ -74,7 +74,10 @@ export function initGlobe(host: HTMLElement): () => void {
   camera.position.set(0, 0, 4.2);
   const outer = new THREE.Group();
   const spin = new THREE.Group();
-  outer.add(spin);
+  // Holds the visitor's own rotation, between the fixed tilt (outer) and the slow drift (spin).
+  const turn = new THREE.Group();
+  outer.add(turn);
+  turn.add(spin);
   scene.add(outer);
 
   // core sphere with rim light
@@ -200,8 +203,85 @@ export function initGlobe(host: HTMLElement): () => void {
   const ro = new ResizeObserver(layout);
   ro.observe(host);
 
+  // Drag to turn the globe any way. Listeners sit on the hero, because its text lies over the canvas.
+  const area = host.parentElement ?? host;
+  let touched = false; // after the first drag the globe stays where it was put (no mouse tilt)
+  let dragId: number | null = null;
+  let lastX = 0, lastY = 0, lastMove = 0;
+  const glide = { x: 0, y: 0 };
+  const axis = new THREE.Vector3(), tilt = new THREE.Quaternion(), step = new THREE.Quaternion(), centre = new THREE.Vector3();
+
+  /** Globe radius on screen, in CSS pixels. */
+  const radiusPx = (): number =>
+    (outer.scale.x * R * host.clientHeight) / 2 / (camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  const overGlobe = (e: PointerEvent): boolean => {
+    if (e.target instanceof Element && e.target.closest('a, button, .ticker')) return false;
+    const box = host.getBoundingClientRect();
+    centre.copy(outer.position).project(camera);
+    const x = box.left + ((centre.x + 1) / 2) * box.width;
+    const y = box.top + ((1 - centre.y) / 2) * box.height;
+    return Math.hypot(e.clientX - x, e.clientY - y) < radiusPx() * 1.08;
+  };
+  /** Turn by a screen distance, so the surface follows the pointer. */
+  const turnBy = (dx: number, dy: number): void => {
+    const len = Math.hypot(dx, dy);
+    if (!len) return;
+    axis.set(dy / len, dx / len, 0).applyQuaternion(tilt.copy(outer.quaternion).invert());
+    turn.quaternion.premultiply(step.setFromAxisAngle(axis, len / radiusPx())).normalize();
+  };
+  const onDown = (e: PointerEvent): void => {
+    if (dragId !== null || e.button !== 0 || !overGlobe(e)) return;
+    dragId = e.pointerId;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    lastMove = e.timeStamp;
+    glide.x = glide.y = 0;
+    area.setPointerCapture(e.pointerId);
+    area.style.cursor = 'grabbing';
+  };
+  const onDrag = (e: PointerEvent): void => {
+    if (dragId === null) {
+      if (e.pointerType === 'mouse') area.style.cursor = overGlobe(e) ? 'grab' : '';
+      return;
+    }
+    if (e.pointerId !== dragId) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (!dx && !dy) return;
+    touched = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    // Speed in px per 60 fps frame, smoothed, for the glide after release.
+    const frames = Math.max(1, (e.timeStamp - lastMove) / 16.7);
+    lastMove = e.timeStamp;
+    glide.x = glide.x * 0.6 + (dx / frames) * 0.4;
+    glide.y = glide.y * 0.6 + (dy / frames) * 0.4;
+    // A hard flick glides about a sixth of a turn at most.
+    const over = Math.hypot(glide.x, glide.y) / 25;
+    if (over > 1) {
+      glide.x /= over;
+      glide.y /= over;
+    }
+    turnBy(dx, dy);
+  };
+  const onUp = (e: PointerEvent): void => {
+    if (e.pointerId !== dragId) return;
+    dragId = null;
+    area.style.cursor = '';
+    // Held still before letting go, scrolled instead (cancel) or prefers less motion: no glide.
+    if (reduceMotion || e.type === 'pointercancel' || e.timeStamp - lastMove > 80) glide.x = glide.y = 0;
+  };
+  const onSelect = (e: Event): void => {
+    if (dragId !== null) e.preventDefault();
+  };
+  area.addEventListener('pointerdown', onDown);
+  area.addEventListener('pointermove', onDrag);
+  area.addEventListener('pointerup', onUp);
+  area.addEventListener('pointercancel', onUp);
+  area.addEventListener('selectstart', onSelect);
+
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
   const onMove = (e: MouseEvent): void => {
+    if (touched) return;
     mouse.tx = e.clientX / window.innerWidth - 0.5;
     mouse.ty = e.clientY / window.innerHeight - 0.5;
   };
@@ -219,8 +299,16 @@ export function initGlobe(host: HTMLElement): () => void {
   renderer.setAnimationLoop(() => {
     if (!visible || document.hidden) return;
     const t = clock.getElapsedTime();
-    if (minFrameGap && t - lastFrame < minFrameGap) return;
+    const gliding = Math.abs(glide.x) + Math.abs(glide.y) > 0.05;
+    if (minFrameGap && dragId === null && !gliding && t - lastFrame < minFrameGap) return;
+    const frames = Math.min(4, Math.max(0, t - lastFrame) * 60);
     lastFrame = t;
+    if (dragId === null && gliding) {
+      turnBy(glide.x * frames, glide.y * frames);
+      const slow = Math.pow(0.95, frames);
+      glide.x *= slow;
+      glide.y *= slow;
+    }
     if (intro < 1) intro = Math.min(1, intro + 0.012);
     const ease = 1 - Math.pow(1 - intro, 3);
     const scrollP = Math.min(1, window.scrollY / window.innerHeight);
@@ -259,6 +347,12 @@ export function initGlobe(host: HTMLElement): () => void {
     ro.disconnect();
     io.disconnect();
     window.removeEventListener('mousemove', onMove);
+    area.removeEventListener('pointerdown', onDown);
+    area.removeEventListener('pointermove', onDrag);
+    area.removeEventListener('pointerup', onUp);
+    area.removeEventListener('pointercancel', onUp);
+    area.removeEventListener('selectstart', onSelect);
+    area.style.cursor = '';
     scene.traverse((obj) => {
       if (obj instanceof THREE.Mesh || obj instanceof THREE.Points || obj instanceof THREE.Line) {
         obj.geometry.dispose();

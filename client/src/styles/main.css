@@ -204,6 +204,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue-2); outlin
   position: relative; min-height: 100vh; min-height: 100svh; background: var(--ink); color: #fff; overflow: hidden;
   display: flex; flex-direction: column; justify-content: flex-end;
 }
+/* Phones: up/down swipes still scroll the page; a sideways swipe grabs the globe (three/globe.ts). */
+.hero { touch-action: pan-y pinch-zoom; }
 .hero__globe { position: absolute; inset: 0; z-index: 1; }
 .hero__globe canvas { width: 100% !important; height: 100% !important; }
 .hero__grain { position: absolute; inset: 0; z-index: 2; pointer-events: none; background:
