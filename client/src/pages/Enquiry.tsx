@@ -71,7 +71,7 @@ export default function Enquiry() {
         </div>
       </section>
 
-      <Faq />
+      <Faq page="/enquiry" />
     </div>
   );
 }

@@ -69,7 +69,7 @@ export default function Services() {
         </div>
       </section>
 
-      <Faq />
+      <Faq page="/services" />
       <Cta />
     </div>
   );

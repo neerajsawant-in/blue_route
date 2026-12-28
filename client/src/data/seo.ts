@@ -1,5 +1,5 @@
-import { COMPANY } from './company';
-import { FAQS } from './faq';
+import { ABOUT_TEXT, COMPANY, DIRECTORS } from './company';
+import { FAQS, PAGE_FAQS } from './faq';
 import { SERVICE_TEXT } from './services';
 
 /**
@@ -18,8 +18,6 @@ export interface PageMeta {
   h1?: string;
   /** Breadcrumb label for inner pages. */
   crumb?: string;
-  /** The page shows the FAQ section (adds FAQPage structured data). */
-  faq?: boolean;
   /** Keep out of search results (404). */
   noindex?: boolean;
   changefreq?: 'weekly' | 'monthly' | 'yearly';
@@ -37,7 +35,6 @@ export const PAGES: readonly PageMeta[] = [
     title: 'Truck Transport & Logistics Company in Navi Mumbai | Blueroute',
     description: `Truck transport & logistics company in Navi Mumbai: FTL & PTL trucking across India, freight forwarding, customs and warehousing. Call ${PHONE}.`,
     h1: 'Truck logistics across every route',
-    faq: true,
     changefreq: 'monthly',
     priority: 1,
   },
@@ -45,10 +42,9 @@ export const PAGES: readonly PageMeta[] = [
     path: '/about',
     title: 'About Blueroute Logistics | Truck Transport, Navi Mumbai',
     description:
-      'Blueroute Logistics India Pvt. Ltd. is a Navi Mumbai truck transport, freight forwarding and logistics company built on reliable, efficient, safe and on-time delivery across India.',
+      'Blueroute Logistics India Pvt. Ltd. is a truck transport, freight forwarding and logistics company in Navi Mumbai. Meet our directors and team.',
     h1: 'Your trusted partner for truck transport and logistics',
     crumb: 'About us',
-    faq: true,
     changefreq: 'yearly',
     priority: 0.7,
   },
@@ -56,10 +52,9 @@ export const PAGES: readonly PageMeta[] = [
     path: '/services',
     title: 'Truck Transport (FTL/PTL) & Logistics Services | Blueroute',
     description:
-      'Truck transportation (FTL, PTL, milk run), express distribution, warehousing, supply chain, value-added and e-commerce logistics services from Navi Mumbai across India.',
+      'Truck transport (FTL, PTL, milk run), express distribution, warehousing, supply chain and e-commerce logistics from Navi Mumbai across India.',
     h1: 'Truck transport and logistics services',
     crumb: 'Services',
-    faq: true,
     changefreq: 'monthly',
     priority: 0.9,
   },
@@ -70,7 +65,6 @@ export const PAGES: readonly PageMeta[] = [
       'Get a quote for truck transport, sea or air freight with customs clearance and door delivery.',
     h1: 'Get your freight quote',
     crumb: 'Get a quote',
-    faq: true,
     changefreq: 'monthly',
     priority: 0.9,
   },
@@ -128,6 +122,7 @@ export function organizationJsonLd(siteUrl: string): Record<string, unknown> {
     address: ADDRESS,
     geo: { '@type': 'GeoCoordinates', latitude: 19.02, longitude: 73.04 },
     hasMap: COMPANY.mapsUrl,
+    employee: DIRECTORS.map((d) => ({ '@type': 'Person', name: d.name, jobTitle: d.role })),
     areaServed: [
       { '@type': 'City', name: 'Navi Mumbai' },
       { '@type': 'City', name: 'Mumbai' },
@@ -152,7 +147,7 @@ export function jsonLdFor(siteUrl: string, page: PageMeta): Record<string, unkno
   if (page.noindex) return blocks;
   blocks.push({
     '@context': 'https://schema.org',
-    '@type': 'WebPage',
+    '@type': page.path === '/about' ? 'AboutPage' : page.path === '/contact' ? 'ContactPage' : 'WebPage',
     '@id': `${url}#webpage`,
     url,
     name: page.title,
@@ -192,11 +187,12 @@ export function jsonLdFor(siteUrl: string, page: PageMeta): Record<string, unkno
       })),
     });
   }
-  if (page.faq) {
+  const faqs = PAGE_FAQS[page.path];
+  if (faqs) {
     blocks.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: FAQS.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
   }
   return blocks;
@@ -211,7 +207,7 @@ export function headTags(siteUrl: string, page: PageMeta): string {
   const tags = [
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
-    `<meta name="robots" content="${page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />`,
+    `<meta name="robots" content="${page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}" />`,
     page.noindex ? '' : `<link rel="canonical" href="${url}" />`,
     `<meta property="og:type" content="website" />`,
     `<meta property="og:site_name" content="${SITE_NAME}" />`,
@@ -246,11 +242,16 @@ const NAV_LINKS: Array<[string, string]> = [['/', 'Home'], ['/about', 'About'], 
 export function crawlerBody(siteUrl: string, page: PageMeta): string {
   const href = (path: string): string => pageUrl(siteUrl, path);
   const services = SERVICE_TEXT.map(
-    (s) => `<li id="${s.id}"><h3>${esc(s.title)}</h3><p>${esc(s.short)}</p>${page.path === '/services' ? `<p>${esc(s.long)}</p>` : ''}</li>`,
+    (s) => `<li id="${s.id}"><h3><a href="${href('/services')}#${s.id}">${esc(s.title)}</a></h3><p>${esc(s.short)}</p>${page.path === '/services' ? `<p>${esc(s.long)}</p>` : ''}</li>`,
   ).join('');
-  const faq = page.faq
-    ? `<section><h2>Frequently asked questions</h2>${FAQS.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>`
+  const faqs = PAGE_FAQS[page.path];
+  const faq = faqs
+    ? `<section><h2>Frequently asked questions</h2>${faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join('')}</section>`
     : '';
+  const about =
+    page.path === '/about'
+      ? `<section><h2>About us</h2>${ABOUT_TEXT.map((t) => `<p>${esc(t)}</p>`).join('')}<h2>Directors</h2><ul>${DIRECTORS.map((d) => `<li>${esc(d.name)}, ${esc(d.role)}</li>`).join('')}</ul></section>`
+      : '';
   const phones = COMPANY.phones.map((p) => `<a href="tel:${p.tel}">${esc(p.label)}</a>`).join(' · ');
   return [
     `<div class="prerender">`,
@@ -259,6 +260,7 @@ export function crawlerBody(siteUrl: string, page: PageMeta): string {
     `<h1>${esc(page.h1 ?? page.title)}</h1>`,
     `<p>${esc(page.description)}</p>`,
     `<p><a href="${href('/enquiry')}">Get a free quote</a> · Call ${phones}</p>`,
+    about,
     page.path === '/contact' || page.noindex ? '' : `<section><h2>Our logistics services</h2><ul>${services}</ul></section>`,
     faq,
     `</main>`,
@@ -277,6 +279,7 @@ export function llmsTxt(siteUrl: string): string {
     `- Address: ${COMPANY.address}`,
     `- Phone: ${COMPANY.phones.map((p) => p.label).join(', ')}`,
     `- Email: ${COMPANY.email}`,
+    `- Directors: ${DIRECTORS.map((d) => d.name).join(', ')}`,
     `- Get a quote: ${pageUrl(siteUrl, '/enquiry')}`,
     '',
     '## Pages',
@@ -286,7 +289,7 @@ export function llmsTxt(siteUrl: string): string {
     ...SERVICE_TEXT.map((s) => `- ${s.title}: ${s.short}`),
     '',
     '## FAQ',
-    ...FAQS.flatMap((f) => [`### ${f.q}`, f.a, '']),
+    ...[...FAQS, ...Object.entries(PAGE_FAQS).flatMap(([path, list]) => (path === '/' ? [] : list))].flatMap((f) => [`### ${f.q}`, f.a, '']),
   ];
   return lines.join('\n');
 }

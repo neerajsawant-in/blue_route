@@ -16,9 +16,10 @@ export function Layout() {
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <Preloader />
       <Header />
-      <main key={pathname}>
+      <main key={pathname} id="main" tabIndex={-1}>
         <Outlet />
       </main>
       <Footer />

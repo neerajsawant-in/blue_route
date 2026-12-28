@@ -24,7 +24,7 @@ export function Seo({ path }: { path: string }) {
     const url = pageUrl(location.origin + import.meta.env.BASE_URL, page.path);
     document.title = page.title;
     setMeta('name', 'description', page.description);
-    setMeta('name', 'robots', page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large');
+    setMeta('name', 'robots', page.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1');
     setMeta('property', 'og:title', page.title);
     setMeta('property', 'og:description', page.description);
     setMeta('property', 'og:url', url);

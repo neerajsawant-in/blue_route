@@ -30,7 +30,7 @@ export function QuickActions() {
         <Icon name="phone" />
         <span>Call {phone.short}</span>
       </a>
-      {pathname !== '/enquiry' && (
+      {!/^\/enquiry\/?$/.test(pathname) && (
         <TLink className="qa__btn qa__quote" to="/enquiry">
           <span>Get a free quote</span>
         </TLink>

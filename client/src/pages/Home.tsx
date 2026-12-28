@@ -185,7 +185,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Faq />
+      <Faq page="/" />
       <Cta />
     </div>
   );

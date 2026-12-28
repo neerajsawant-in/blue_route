@@ -64,7 +64,7 @@ export default defineConfig({
   base: BASE,
   plugins: [react(), seoPages()],
   build: {
-    target: 'es2022',
+    target: ['es2020', 'safari14'],
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 700,
     rollupOptions: {

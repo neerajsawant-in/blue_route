@@ -4,6 +4,7 @@ import { Split } from '../components/Split';
 import { Btn } from '../components/TLink';
 import { Icon } from '../components/Icon';
 import { Cta, Faq, PageHero } from '../components/Sections';
+import { ABOUT_TEXT } from '../data/company';
 import { STRENGTHS, TEAM } from '../data/content';
 import { usePageMotion } from '../hooks/usePageMotion';
 import { routeHero } from '../animations/scenes';
@@ -31,9 +32,7 @@ export default function About() {
           <div>
             <div className="label">About us</div>
             <Split className="h-lg" style={{ margin: '24px 0 34px' }}>Blueroute Logistics <span className="muted-word">India Pvt. Ltd.</span></Split>
-            <p data-fade="">Blueroute Logistics India Private Limited is a fast-growing, customer-focused logistics and supply chain solutions company committed to delivering reliable, efficient and flexible transportation services across India and beyond.</p>
-            <p data-fade="">We provide end-to-end logistics services supported by a strong network, modern infrastructure and a team of dedicated logistics professionals. From transportation and freight management to warehousing, distribution and supply chain coordination, we deliver customised solutions designed for businesses across different industries.</p>
-            <p data-fade="">Our commitment to quality, safety, transparency and timely delivery helps businesses maintain smooth and uninterrupted supply chain operations.</p>
+            {ABOUT_TEXT.map((t) => <p key={t} data-fade="">{t}</p>)}
           </div>
           <div className="img-reveal" data-parallax=""><img src={truckBridgeImg} alt="Truck crossing a bridge at sunset" style={{ objectPosition: '68% 50%' }} /><span className="img-tag">On the road · Pan-India</span></div>
         </div>
@@ -81,7 +80,7 @@ export default function About() {
         </div>
       </section>
 
-      <Faq />
+      <Faq page="/about" />
       <Cta />
     </div>
   );

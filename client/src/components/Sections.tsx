@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { FAQS } from '../data/content';
+import { PAGE_FAQS } from '../data/content';
 import { gsap, ScrollTrigger, useGSAP } from '../lib/motion';
 import { Split } from './Split';
 import { Btn, TLink } from './TLink';
@@ -76,7 +76,7 @@ function FaqItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-export function Faq() {
+export function Faq({ page }: { page: string }) {
   return (
     <section className="section section--white on-light">
       <div className="container faq-wrap">
@@ -86,7 +86,7 @@ export function Faq() {
           <p>Still have questions? Our team is here to help you.</p>
           <Btn solid to="/contact">Contact us now</Btn>
         </div>
-        <div className="faq">{FAQS.map((f) => <FaqItem key={f.q} {...f} />)}</div>
+        <div className="faq">{PAGE_FAQS[page]?.map((f) => <FaqItem key={f.q} {...f} />)}</div>
       </div>
     </section>
   );

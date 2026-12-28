@@ -1,5 +1,6 @@
 import type { IconName } from '../components/Icon';
 import type { CSSProperties } from 'react';
+import { DIRECTORS } from './company';
 import { SERVICE_TEXT, type ServiceText } from './services';
 import truckImg from '../assets/img/truck.jpg';
 import truckBridgeImg from '../assets/img/truck-bridge.jpg';
@@ -81,12 +82,12 @@ export const STRENGTHS: Array<{ icon: IconName; title: string; text: string }> =
 ];
 
 export const TEAM = [
-  { name: 'Shadab Shaikh', role: 'Director', photo: shadabImg },
-  { name: 'Vaibhav Kamble', role: 'Director', photo: vaibhavImg },
-  { name: 'Firoj Sayyad', role: 'Director', photo: firojImg },
+  { ...DIRECTORS[0], photo: shadabImg },
+  { ...DIRECTORS[1], photo: vaibhavImg },
+  { ...DIRECTORS[2], photo: firojImg },
 ];
 
-export { FAQS } from './faq';
+export { PAGE_FAQS } from './faq';
 
 export const MODES = [
   { img: truckImg, alt: 'Road freight', label: 'FTL, PTL & milk runs', title: 'Road' },

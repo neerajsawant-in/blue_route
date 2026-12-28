@@ -1,15 +1,30 @@
 import { useRef, useState } from 'react';
 import { gsap, lockScroll, reduceMotion, useGSAP } from '../lib/motion';
 import { useApp } from './AppShell';
-import logo from '../assets/img/logo.png';
+import logo from '../assets/img/logo-light.png';
 
 const SEEN = 'br-loaded';
+// Storage throws when the browser blocks site data; the site must still start.
+const seen = (): boolean => {
+  try {
+    return sessionStorage.getItem(SEEN) === '1';
+  } catch {
+    return false;
+  }
+};
+const markSeen = (): void => {
+  try {
+    sessionStorage.setItem(SEEN, '1');
+  } catch {
+    /* shown again next load */
+  }
+};
 const ROUTE = 'M4 30 C 120 -6, 220 52, 300 18 S 460 8, 516 20';
 
 /** First visit in a session: a plane draws the route while the count runs to 100. */
 export function Preloader() {
   const { markReady } = useApp();
-  const [show, setShow] = useState(() => !reduceMotion && sessionStorage.getItem(SEEN) !== '1');
+  const [show, setShow] = useState(() => !reduceMotion && !seen());
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -32,7 +47,7 @@ export function Preloader() {
         .timeline({
           onComplete: () => {
             lockScroll(false);
-            sessionStorage.setItem(SEEN, '1');
+            markSeen();
             setShow(false);
             markReady();
           },
