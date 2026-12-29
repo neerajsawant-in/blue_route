@@ -625,3 +625,5 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--blue-2); outlin
 }
 .ccard b { overflow-wrap: anywhere; min-width: 0; }
 @media (max-width: 900px) { .map-block { grid-template-columns: minmax(0, 1fr); } }
+.footer__credit { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.footer__credit:hover { color: var(--cyan); }
